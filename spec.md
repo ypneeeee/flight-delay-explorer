@@ -1,4 +1,4 @@
-# Spec: <name of the thing you're building>
+# Spec: Flight Delay Explorer
 
 A spec is where *you* make the decisions, so the agent doesn't make them for you. Keep it short: one or two pages is plenty. See `example_spec.md` for a filled-in example.
 
