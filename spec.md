@@ -1,13 +1,14 @@
-# Project Update Spec: Flight Delay Explorer
+# Spec: Flight Delay Explorer
 
 Team Members: Penny Yang, Tianyan Lin, Anduo Wang
+
 Github Link: https://github.com/ypneeeee/flight-delay-explorer
+
 Last Edited: Nov.20th, 2026
 
-## 1. Introduciton
-### 1.1 Background & Goal
+## Goal and user
 
-Travelers on U.S. domestic flights have little easy-to-use information about which airlines, airports, and travel times are more likely to be delayed. The U.S. Bureau of Transportation Statistics (BTS) publishes flight-level records for domestic flights, but the raw data, over 10 million records from January 2025 through June 2026, is too large and detailed for everyday travelers to interpret. To keep the analysis feasible and focused, we clean and combine the monthly BTS data and filter it to flights departing from or arriving at Los Angeles International Airport (LAX) or San Diego International Airport (SAN). We compare historical arrival delay (15 minutes or more, the FAA standard) and cancellation rates across airlines, origin and destination airports, and travel times (month, season, and scheduled departure time), and present the results as visualizations and summary tables. These results describe historical trends and are not a guarantee of future flight performance.
+Travelers on U.S. domestic flights have little easy-to-use information about which airlines, airports, and travel times are more likely to be delayed. This project produces historical delay and cancellation summaries for flights to and from Los Angeles International Airport (LAX) and San Diego International Airport (SAN), grouped by airline, route, month, and scheduled departure time, so travelers can compare options for a planned trip.
 
 ## Inputs
 
