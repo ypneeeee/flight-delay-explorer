@@ -1,12 +1,16 @@
 # Spec: Flight Delay Explorer
 
-A spec is where *you* make the decisions, so the agent doesn't make them for you. Keep it short: one or two pages is plenty. See `example_spec.md` for a filled-in example.
+Team Members: Penny Yang, Tianyan Lin, Anduo Wang
+
+Github Link: https://github.com/ypneeeee/flight-delay-explorer
+
+Last Edited: Nov.20th, 2026
 
 ## Goal and user
-The Flight Delay Explorer is for travelers deciding which U.S. domestic flight to book. It helps them compare historical delays by airline, airport, route, and time of year so they can choose flights with a better track record.
+
+Travelers on U.S. domestic flights have little easy-to-use information about which airlines, airports, and travel times are more likely to be delayed. This project produces historical delay and cancellation summaries for flights to and from Los Angeles International Airport (LAX) and San Diego International Airport (SAN), grouped by airline, route, month, and scheduled departure time, so travelers can compare options for a planned trip.
 
 ## Inputs
-
 
 The project uses the U.S. Bureau of Transportation Statistics’ **Reporting Carrier On-Time Performance** data for domestic flights. BTS publishes monthly CSV files in ZIP archives, which the project combines into a single Parquet file. [BTS dataset](https://www.transtats.bts.gov/TableInfo.asp?QO_fu146_anzr=b0-gvzr&gnoyr_VQ=FGJ)
 
