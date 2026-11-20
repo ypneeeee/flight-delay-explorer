@@ -1,12 +1,15 @@
-# Spec: Flight Delay Explorer
+# Project Update Spec: Flight Delay Explorer
 
-A spec is where *you* make the decisions, so the agent doesn't make them for you. Keep it short: one or two pages is plenty. See `example_spec.md` for a filled-in example.
+Team Members: Penny Yang, Tianyan Lin, Anduo Wang
+Github Link: https://github.com/ypneeeee/flight-delay-explorer
+Last Edited: Nov.20th, 2026
 
-## Goal and user
-The Flight Delay Explorer is for travelers deciding which U.S. domestic flight to book. It helps them compare historical delays by airline, airport, route, and time of year so they can choose flights with a better track record.
+## 1. Introduciton
+### 1.1 Background & Goal
+
+Travelers on U.S. domestic flights have little easy-to-use information about which airlines, airports, and travel times are more likely to be delayed. The U.S. Bureau of Transportation Statistics (BTS) publishes flight-level records for domestic flights, but the raw data, over 10 million records from January 2025 through June 2026, is too large and detailed for everyday travelers to interpret. To keep the analysis feasible and focused, we clean and combine the monthly BTS data and filter it to flights departing from or arriving at Los Angeles International Airport (LAX) or San Diego International Airport (SAN). We compare historical arrival delay (15 minutes or more, the FAA standard) and cancellation rates across airlines, origin and destination airports, and travel times (month, season, and scheduled departure time), and present the results as visualizations and summary tables. These results describe historical trends and are not a guarantee of future flight performance.
 
 ## Inputs
-
 
 The project uses the U.S. Bureau of Transportation Statistics’ **Reporting Carrier On-Time Performance** data for domestic flights. BTS publishes monthly CSV files in ZIP archives, which the project combines into a single Parquet file. [BTS dataset](https://www.transtats.bts.gov/TableInfo.asp?QO_fu146_anzr=b0-gvzr&gnoyr_VQ=FGJ)
 
