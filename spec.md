@@ -65,6 +65,17 @@ labels. Cancellation and diversion use their full valid populations. Every
 ranking is descriptive and unadjusted for route, schedule, season, or geography
 mix.
 
+### Focused subset analysis
+
+`analysis/subset_eda.py` provides narrower comparisons without duplicating or
+modifying the source dataset. The default run analyzes all six calendar
+quarters and compares LAX with SAN using separate origin and destination
+populations. It also reports direct-route performance, airline results subject
+to a minimum flight count, scheduled departure-time patterns, cancellation
+reasons, and reported delay-cause composition. The selected airports and sample
+thresholds are command-line parameters so the same analysis can be reused for
+other airport subsets.
+
 ## 3. Historical Flight Delay Risk Planner — Proposed Output
 
 ### User inputs
@@ -90,7 +101,48 @@ Each result row will contain:
 | `Reporting_Airline` | Reporting carrier represented by the historical records. |
 | `DepTimeBlk` | Scheduled local departure-time block. |
 | `historical_flight_count` | Number of matching historical flight records. |
-| TBC | TBC
+| TBC | TBC |
+
+## System Architecture Diagrams
+
+### Activity diagram
+
+![Activity diagram showing the flight-data preparation and analysis workflow](reports/diagrams/activity.png)
+
+**What it describes:** The workflow starts by importing and cleaning historical
+flight records. The prepared data then feeds three branches: comparing delay
+and cancellation rates, summarizing reported delay causes, and fitting logistic
+regression to examine factors associated with delay risk.
+
+**Why we chose it:** An activity diagram makes it easy to see **which steps
+happen first and which analyses can run in parallel**. It also shows why cause
+analysis and regression have separate branches: they use the same cleaned data
+to answer different questions.
+
+### Sequence diagram
+
+![Sequence diagram showing a traveler's interaction with the Flight Delay Risk Explorer](reports/diagrams/sequence.png)
+
+**What it describes:** It follows one traveler's interaction with the website.
+The traveler selects an airline, airport, or travel period. The website
+retrieves the relevant historical results and displays comparisons or explains
+that there are too few flights.
+
+**Why we chose it:** A sequence diagram shows **who does what and in what
+order** during a single search. It captures both the usual result and what the
+traveler sees when the data is insufficient.
+
+### Component diagram
+
+![Component diagram showing the major data, analysis, and website components](reports/diagrams/component.png)
+
+**What it describes:** It shows the main pieces of the project: the BTS
+dataset, the cleaning pipeline, the three analysis components, and the Explorer
+website. The website depends on the outputs prepared by those analyses.
+
+**Why we chose it:** A component diagram shows **how the project is organized
+and what the website depends on**. It clarifies which work happens offline and
+which results the website uses when a traveler interacts with it.
 
 ## Definitions and rules
 Every decision someone could reasonably make differently: how things are calculated, what counts as invalid, what happens to missing values, units, time zones.
@@ -106,3 +158,8 @@ What it should *not* do (yet).
 
 ## Open questions
 Decisions you haven't made yet. Ask the agent to add to this list rather than guessing.
+
+## Code Description / Check-In
+### Reflection
+**Anduo Wang**: Building a project with a full agentic workflow is new for me, so it took me some time to get familiar with this. In terms of coding, i think handling the parquet type of data and doing eda on that is new for me. I learned to extract subset of data to perform specific analysis and visualization instead of exploring the full data every time.
+
