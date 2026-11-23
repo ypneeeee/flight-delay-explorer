@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How the Explorer fits together</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1280px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1280px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">UML component diagram · Flight Delay Explorer</p>
+    <h1>How the Explorer fits together</h1>
+
+    <!-- Replace component-diagram with a unique slug for this diagram before export. -->
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="component-diagram-title component-diagram-desc">
+        <title id="component-diagram-title">How the Explorer fits together</title>
+        <desc id="component-diagram-desc">The website reads prepared outputs from three offline analyses that share a reproducible BTS data pipeline.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+
+          <!-- OPTIONAL: dot-pattern background. Uncomment the <pattern> and the second <rect> below if you want the dotted paper look. -->
+          <!--
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          -->
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <!-- <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/> -->
+
+<rect x="36" y="64" width="1208" height="364" rx="4" fill="#f5f5f5" stroke="#bec3cb"/><rect x="36" y="448" width="1208" height="172" rx="4" fill="#f5f5f5" stroke="#bec3cb"/><text x="60" y="94" text-anchor="start" font-size="14" fill="#4f5d75" font-weight="600" font-family="Geist Mono, monospace">OFFLINE DATA AND ANALYSIS</text><text x="60" y="478" text-anchor="start" font-size="14" fill="#4f5d75" font-weight="600" font-family="Geist Mono, monospace">WEBSITE RUNTIME</text><path d="M768,152 H512" fill="none" stroke="#4f5d75" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/><path d="M220,272 V244 Q220,236 228,236 H840 Q848,236 848,228 V192" fill="none" stroke="#4f5d75" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/><path d="M640,272 V252 Q640,244 648,244 H888 Q896,244 896,236 V192" fill="none" stroke="#4f5d75" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/><path d="M1060,272 V244 Q1060,236 1052,236 H952 Q944,236 944,228 V192" fill="none" stroke="#4f5d75" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/><path d="M220,516 V364" fill="none" stroke="#4f5d75" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/><path d="M640,516 V364" fill="none" stroke="#4f5d75" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/><path d="M1060,516 V364" fill="none" stroke="#4f5d75" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/><rect x="112" y="112" width="400" height="80" rx="6" fill="#ffffff" stroke="#bec3cb"/><path d="M480,128 h16 v16 h-16 v-4 h-4 v-4 h4 v-2 h-4 v-4 h4 z" fill="none" stroke="#bec3cb"/><text x="312.0" y="149.0" text-anchor="middle" font-size="19" fill="#2d3142" font-weight="600" font-family="Geist, system-ui, sans-serif">BTS historical flight records</text><text x="312.0" y="174.0" text-anchor="middle" font-size="13" fill="#4f5d75" font-weight="400" font-family="Geist, system-ui, sans-serif">Parquet dataset</text><rect x="768" y="112" width="384" height="80" rx="6" fill="#ffffff" stroke="#bec3cb"/><path d="M1120,128 h16 v16 h-16 v-4 h-4 v-4 h4 v-2 h-4 v-4 h4 z" fill="none" stroke="#bec3cb"/><text x="960.0" y="149.0" text-anchor="middle" font-size="19" fill="#2d3142" font-weight="600" font-family="Geist, system-ui, sans-serif">Reproducible cleaning pipeline</text><text x="960.0" y="174.0" text-anchor="middle" font-size="13" fill="#4f5d75" font-weight="400" font-family="Geist, system-ui, sans-serif">Eligible outcomes and analysis fields</text><rect x="52" y="272" width="336" height="92" rx="6" fill="#ffffff" stroke="#bec3cb"/><path d="M356,288 h16 v16 h-16 v-4 h-4 v-4 h4 v-2 h-4 v-4 h4 z" fill="none" stroke="#bec3cb"/><text x="220.0" y="315.0" text-anchor="middle" font-size="19" fill="#2d3142" font-weight="600" font-family="Geist, system-ui, sans-serif">Historical comparisons</text><text x="220.0" y="340.0" text-anchor="middle" font-size="13" fill="#4f5d75" font-weight="400" font-family="Geist, system-ui, sans-serif">Rates, top five, seasons and regions</text><rect x="472" y="272" width="336" height="92" rx="6" fill="#ffffff" stroke="#bec3cb"/><path d="M776,288 h16 v16 h-16 v-4 h-4 v-4 h4 v-2 h-4 v-4 h4 z" fill="none" stroke="#bec3cb"/><text x="640.0" y="315.0" text-anchor="middle" font-size="19" fill="#2d3142" font-weight="600" font-family="Geist, system-ui, sans-serif">Reported cause analysis</text><text x="640.0" y="340.0" text-anchor="middle" font-size="13" fill="#4f5d75" font-weight="400" font-family="Geist, system-ui, sans-serif">Cause minutes and reporting coverage</text><rect x="892" y="272" width="336" height="92" rx="6" fill="#ffffff" stroke="#bec3cb"/><path d="M1196,288 h16 v16 h-16 v-4 h-4 v-4 h4 v-2 h-4 v-4 h4 z" fill="none" stroke="#bec3cb"/><text x="1060.0" y="315.0" text-anchor="middle" font-size="19" fill="#2d3142" font-weight="600" font-family="Geist, system-ui, sans-serif">Logistic regression</text><text x="1060.0" y="340.0" text-anchor="middle" font-size="13" fill="#4f5d75" font-weight="400" font-family="Geist, system-ui, sans-serif">Adjusted associations and evaluation</text><rect x="112" y="516" width="1056" height="80" rx="6" fill="#faeee9" stroke="#bf4520"/><path d="M1136,532 h16 v16 h-16 v-4 h-4 v-4 h4 v-2 h-4 v-4 h4 z" fill="none" stroke="#bf4520"/><text x="640.0" y="553.0" text-anchor="middle" font-size="19" fill="#2d3142" font-weight="600" font-family="Geist, system-ui, sans-serif">Flight Delay Risk Explorer website</text><text x="640.0" y="578.0" text-anchor="middle" font-size="13" fill="#4f5d75" font-weight="400" font-family="Geist, system-ui, sans-serif">Reads prepared summaries, cause charts and model findings</text><line x1="48" y1="644" x2="1232" y2="644" stroke="#d1d4d9"/><text x="48" y="676" text-anchor="start" font-size="15" fill="#4f5d75" font-weight="400" font-family="Geist, system-ui, sans-serif">Dashed arrow · points from a consumer to the component or data it depends on</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
