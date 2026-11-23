@@ -161,5 +161,5 @@ Decisions you haven't made yet. Ask the agent to add to this list rather than gu
 
 ## Code Description / Check-In
 ### Reflection
-**Anduo Wang**: Building a project with a full agentic workflow is new for me, so it took me some time to get familiar with this. In terms of coding, i think handling the parquet type of data and doing eda on that is new for me. I learned to extract subset of data to perform specific analysis and visualization instead of exploring the full data every time.
+**Anduo Wang**: Building a project with a full agentic workflow is new for me, so it took me some time to get familiar with this. In terms of coding, handling the parquet type of data and doing eda on that is new for me. I learned to extract subset of data to perform specific analysis and visualization instead of exploring the full data every time.
 
