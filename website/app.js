@@ -79,7 +79,15 @@ async function compare(pushUrl) {
       const response = await fetch(`./data/${file}`, { signal: controller.signal });
       if (!response.ok) throw new Error('Flight history could not be loaded. Please try again.');
       const payload = await response.json();
-      historyRows = payload.map(values => Object.fromEntries(settings.columns.map((key,i)=>[key,values[i]])));
+      if (!Array.isArray(payload)) throw new Error('Flight history has an invalid format. Reload the page.');
+      historyRows = payload.map(values => {
+        if (!Array.isArray(values)) return values;
+        if (!Array.isArray(settings.columns)) throw new Error('Website files are out of sync. Reload the page after deployment finishes.');
+        return Object.fromEntries(settings.columns.map((key,i)=>[key,values[i]]));
+      });
+      if (historyRows.some(row => !row || typeof row.Origin !== 'string' || typeof row.Dest !== 'string' || !Number.isFinite(row.completed_samples))) {
+        throw new Error('Website data and code are out of sync. Reload the page after deployment finishes.');
+      }
       historyCache.set(filters.origin, historyRows);
     }
     if (controller.signal.aborted) return;

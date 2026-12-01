@@ -68,6 +68,11 @@ def export(bundle, output):
         shutil.copyfile(ROOT / 'website' / name, output / 'website' / name)
     shutil.copyfile(ROOT / 'sunsetview.png', output / 'sunsetview.png')
     html = (ROOT / 'website/index.html').read_text().replace('../styles/', './styles/')
+    # Version asset URLs so cached pre-optimization scripts cannot decode new
+    # compact arrays as records (or vice versa) after a Pages deployment.
+    for asset in ['website/scoring.js', 'website/app.js', 'styles/tokens.css', 'styles/app.css']:
+        digest = hashlib.sha256((output / asset).read_bytes()).hexdigest()[:12]
+        html = html.replace(f'./{asset}"', f'./{asset}?v={digest}"')
     (output / 'index.html').write_text(html)
     (output / '.nojekyll').touch()
     # Remove only generated stale shards; retain any unrelated files.
