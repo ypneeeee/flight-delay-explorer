@@ -1,111 +1,210 @@
-# flight-delay-explorer
-UCSD DSC200 project analyzing past U.S. flight delay on carriers, airports, quarters, and incidents using Bureau of Transportation Statistics data. Aim to create a flight delay explorer for user to gather past flight summaries to better purchase and avoid delay as references.
+# Flight Delay Explorer
 
-## Traveler website
+Flight Delay Explorer is a UC San Diego DSC200 project that studies U.S. flight
+delays and cancellations and turns historical analysis into a practical travel
+comparison tool. Using Bureau of Transportation Statistics (BTS) flight records,
+we explore how outcomes vary across airlines, airports, seasons, and departure
+times, then estimate arrival-delay risk with logistic regression.
 
-The published website is entirely static. JavaScript scores the saved logistic
-model in the browser, with historical summaries downloaded by origin. No Python
-server, API hosting, or frontend build tools are needed by visitors.
+**[Visit the live website](https://ypneeeee.github.io/flight-delay-explorer/)**
 
-Preview the exported website from the repository root:
+## Project goals
+
+- Explore patterns in arrival delays, cancellations, and reported delay causes.
+- Compare airline and departure-time performance while keeping sample sizes and
+  outcome definitions explicit.
+- Build a reproducible model using information available before departure.
+- Help travelers compare historically observed options for a route and date.
+
+The explorer is a historical decision-support tool. It does not provide live
+flight schedules, fares, seat availability, or guaranteed arrival times.
+
+## Data and exploratory analysis
+
+The project uses BTS U.S. airline on-time performance records covering
+**January 2025 through June 2026**. The preliminary analysis reports approximately
+**10.49 million flights**, **14 reporting airlines**, **359 origin airports**, and
+**7,280 directional routes**. These describe the full analysis dataset; model and
+website coverage depend on historical availability and minimum sample requirements.
+
+The data include airports, reporting airline, flight date, scheduled departure
+window, distance, arrival-delay labels, cancellation and diversion flags, and
+reported minutes attributed to different delay causes.
+
+The analysis has two complementary views:
+
+- **[Preliminary EDA](reports/preliminary_eda/preliminary_eda.md):** overall outcomes,
+  monthly trends, airline and origin-airport comparisons, departure-time patterns,
+  reported delay causes, and cancellation reasons.
+- **[Focused EDA](reports/subset_eda/subset_eda.md):** quarter-level comparisons and
+  separate origin/destination views for LAX and SAN, including airline and
+  departure-window performance.
+
+For example, the preliminary analysis reports that 22.2% of eligible completed,
+non-diverted flights arrived at least 15 minutes late, while 1.7% of all flights
+were cancelled. These measures use different denominators. The reports discuss
+sample thresholds and the limits of interpreting an 18-month observation period.
+
+Data documentation and download information are in `data/`. The combined source
+file used by the analysis and training commands is
+`full_data_25q1_26q2.parquet`; it is not required to browse the published website.
+
+## Prediction model
+
+The website uses a logistic regression model to estimate the probability of
+**arriving at least 15 minutes late, conditional on completing a non-diverted
+flight**. The fitted preprocessing and estimator are saved together so training
+and inference use consistent encodings.
+
+| Input | Role |
+| --- | --- |
+| Reporting airline | Categorical predictor |
+| Origin airport | Categorical predictor |
+| Travel month and weekday | Derived from the selected date |
+| Scheduled departure window | Categorical predictor using BTS time blocks |
+| Distance | Log-transformed and standardized |
+| Destination airport | Selects observed route options and distance; no separate model coefficient |
+
+The shared model specification lives in `regression/logistic_model.py`.
+Website training uses historical flights through **March 31, 2026**, with an
+**April–June 2026 holdout**. By default, training samples up to 300,000 eligible
+historical flights and evaluation samples up to 100,000 holdout flights.
+Historical lookup counts use all flights in the selected historical scope before
+sampling. The training command defaults to the ten busiest origins; pass
+`--top-origins 0` to rebuild with all origins.
+
+The website training period differs from the original midterm regression
+analysis. Its metrics and coefficients must be evaluated separately. Existing
+regression CSV reports predate an encoding correction and should be regenerated
+before being cited as current model results. See the
+[regression documentation](regression/README.md) for analysis details and limitations.
+
+## Website features
+
+1. Select an origin, destination, travel date, and preferred departure window.
+2. Compare historically observed airline/window combinations with sufficient data.
+3. Rank the **top 10 options** by either estimated delay chance or historical
+   cancellation rate, lowest first. Cancellation-rate ties use delay chance.
+4. Review completed-flight sample sizes, cancellation rates, and historical
+   reported delay causes alongside predictions.
+5. Follow airline-name links to official booking or partner guidance, or download
+   the displayed results as CSV.
+
+The first three options receive progressively stronger visual emphasis. Departure
+times are shown in AM/PM and are local to the origin airport. Selected filters and
+ranking preference are preserved in the URL for sharing or revisiting a comparison.
+Routes and windows with too little history, and months absent from training,
+receive an insufficient-data message.
+
+### Interpreting the results
+
+- **Delay chance** is a model estimate for a completed, non-diverted flight.
+- **Cancellation rate** is cancelled flights divided by all historical flights for
+  that route/airline/window. It is a historical rate, not a separate prediction model.
+- **Completed samples** pool the historical period, rather than matching only the
+  selected date, month, or weekday. Options require at least 30 completed samples
+  by default.
+- **Historical delay causes** summarize past delayed flights. They do not explain
+  why a particular future flight will be late.
+
+Cause summaries use `CarrierDelay`, `WeatherDelay`, `NASDelay`, `SecurityDelay`,
+and `LateAircraftDelay`. The leading cause is determined by summed reported
+minutes, and its share is a percentage of **reported delay minutes**, not flights.
+Only completed, non-diverted flights delayed at least 15 minutes with complete,
+nonnegative cause reports and positive total reported minutes contribute. At
+least 30 such reports are required; otherwise the result shows insufficient
+cause data. The aviation-system category can include non-extreme weather.
+
+These cause columns are **not predictors**: their realized values are unavailable
+before travel and would leak outcome information into a booking-time model.
+The model also does not use live weather, current operations, or a timetable.
+Its associations should not be interpreted as causal effects.
+
+## How the website works
+
+The live site is a static HTML/CSS/JavaScript website hosted on **GitHub Pages**.
+Predictions run in the visitor's browser; no Python application server is needed.
+
+Python exports baseline model scores for historical options plus additive month
+and weekday effects from the existing fitted pipeline. JavaScript combines these
+and applies the logistic function to reproduce its probabilities. Historical
+summaries are stored in compact files by origin, so a comparison downloads only
+the selected origin's data. Exported model values and aggregated history are
+public; the original flight-level parquet is not part of the website export.
+
+`website/` and `styles/` are editable sources. `docs/` is the generated,
+self-contained publishing output. Keep both: editing sources requires
+regenerating the output before deployment.
+
+## Reproduce and update the project
+
+For analysis, training, or exporting, use Python 3.10 or newer and install the
+project dependencies:
 
 ```bash
-python app.py
+python -m pip install -r requirements.txt
 ```
 
-Open http://localhost:8001. The `docs/` folder is the complete publishable website;
-GitHub Pages can serve it from the `main` branch's `/docs` folder.
-
-To update the data/model, install `requirements.txt`, train with the desired
-coverage, then regenerate the browser export:
+Provide the combined source parquet at the repository root, or pass its path with
+`--data`. Train with all origins and export the fitted bundle for the browser:
 
 ```bash
 python -m flight_explorer.train --data full_data_25q1_26q2.parquet --top-origins 0
 python -m flight_explorer.export_browser
 ```
 
-After editing `website/`, `styles/`, or the background image, rerun the export
-command too. Commit the regenerated `docs/` files to publish updates. The export
-reuses the fitted preprocessing and coefficients, without retraining. It contains
-aggregated historical summaries and baseline model scores, never individual
-flight records or the original parquet. These exported values are public.
-Origin files use content hashes to keep caches consistent when data changes.
+Training writes `artifacts/flight_model.joblib`. Exporting reads that bundle and
+regenerates `docs/` without refitting the model. Use compatible dependency versions
+for training and exporting, and load only trusted joblib files.
 
-Python remains the training and reference-scoring environment. The browser
-export is tested against its probabilities and rankings within 1e-12. Keep the
-same dependency versions for training and exporting; load only trusted joblib files.
+After changing `website/`, `styles/`, or `sunsetview.png`, run the export command
+again. If only the design changes, retraining is unnecessary. Updating historical
+data requires rebuilding the bundle and then exporting again.
 
-The default scope is the ten busiest origins in the training period, with history
-from January 2025 through March 2026 and an April–June 2026 holdout. Training uses
-a reproducible sample of up to 300,000 completed flights; evaluation uses up to
-100,000 holdout flights. Lookup counts use **all** historical flights in the
-selected scope through the cutoff, before sampling. Use `--top-origins 0` for all
-origins. Other options: `--start`, `--end`, `--cutoff`, `--max-train-rows` and
-`--min-samples` (default 30 completed observations per option).
+To add cause summaries to an existing bundle without refitting its model:
 
-Travelers choose airport codes, a date and a local departure window. Results rank
-historically observed combinations by estimated probability of arriving at least
-15 minutes late, conditional on completing a non-diverted flight. Cancellation
-rates use cancelled flights divided by all historical flights for that option.
-Sample sizes pool months and weekdays across the historical period; they are not
-the sample size for the requested date. Historical options do not establish
-current service or seat availability. Sparse routes/windows and months absent
-from training receive an insufficient-data message. Selected filters are stored
-in the app URL for revisiting or sharing comparisons.
+```bash
+python -m flight_explorer.causes --data full_data_25q1_26q2.parquet
+python -m flight_explorer.export_browser
+```
 
-The app gets its fitted pipeline from
-`regression/logistic_model.py::build_prediction_pipeline`, using the regression
-feature specification: airline, origin, month, weekday, departure window and
-log-distance. Destination selects route options and their distance, but has no
-separate model coefficient. Training/serving share the saved fitted encoder.
-The app trains over a longer period than the original midterm analysis, so its
-coefficients and metrics must be evaluated separately. Existing CSV reports
-predate the encoding fix and should be rerun before being cited as current.
+### Publish updates
 
-Run the integration checks:
+Commit and push the regenerated **entire `docs/` folder**, including additions and
+removals of data files. GitHub Pages must be configured to publish from
+**`main` → `/docs`**. Repository administrators manage this setting. No local server
+needs to remain running after publication.
+
+### Validation
 
 ```bash
 python -m unittest discover -s tests -v
 python -m unittest discover -s regression -v
 ```
 
-Tests check serialization, date features, denominators, insufficient data and
-probability/ranking parity between direct scoring and the website API.
-For a notebook comparison, use a route covered by the bundle:
+Tests cover feature construction, outcome denominators, historical-only cause
+summaries, insufficient data, serialization, and browser/Python parity. Browser
+parity checks require Node.js and the saved model bundle. They compare both ranking
+modes across months, weekdays, routes, and departure-window filters, with a
+probability tolerance of `1e-12`.
 
-```python
-from flight_explorer.model import load_artifact, rank_options
+## Repository structure
 
-bundle = load_artifact()
-ranked = rank_options(bundle, "LAX", "JFK", "2026-12-15")
-if ranked.empty:
-    raise ValueError("Choose a route with sufficient historical data")
-direct = bundle["pipeline"].predict_proba(ranked)[:, 1]
-assert (abs(direct - ranked["delay_probability"]) < 1e-12).all()
-```
+| Path | Contents |
+| --- | --- |
+| `analysis/` | Preliminary and focused exploratory analysis scripts |
+| `reports/` | EDA reports, figures, tables, and architecture diagrams |
+| `data/` | Data dictionary, column mapping, and download information |
+| `regression/` | Shared logistic model specification and regression analysis |
+| `flight_explorer/` | Training, historical aggregation, reference scoring, and browser export |
+| `website/` | Editable HTML and JavaScript, including browser scoring |
+| `styles/` | Website theme and responsive styling |
+| `docs/` | Generated website and aggregated data published through GitHub Pages |
+| `tests/` | Data, model, presentation, and browser parity checks |
+| `artifacts/` | Locally generated fitted model bundle |
 
-## Historical causes and ranked results
+## Data source
 
-Results show at most ten options. The first three use progressively smaller
-emphasis, and full airline names link to official booking or partner guidance.
-Times are displayed in AM/PM while the model still receives the original BTS codes.
-
-Cause summaries are descriptive and never passed into the regression. For each
-route/airline/departure-window combination, the leading cause is determined from
-the summed minutes across CarrierDelay, WeatherDelay, NASDelay, SecurityDelay and
-LateAircraftDelay. Its share is a percentage of **reported delay minutes**, not
-flights. Only completed, non-diverted flights with arrival delay >=15 minutes,
-complete nonnegative cause values and positive total reported minutes contribute.
-At least 30 such flights are required; otherwise the cause is marked insufficient.
-Ties are labeled explicitly. NAS can include non-extreme weather, so the extreme
-weather category is not a complete measure of all weather impacts.
-
-New training exports these summaries automatically. To add them to an existing
-bundle without refitting or changing its airport coverage:
-
-```bash
-python -m flight_explorer.causes --data full_data_25q1_26q2.parquet
-```
-
-This streams the source parquet and uses only the bundle's historical date range.
-The results download contains the same top ten options shown in the app.
+[Bureau of Transportation Statistics — Airline On-Time Performance](https://www.transtats.bts.gov/ONTIME/)
+provides the underlying flight records. Reported cause categories follow
+[BTS delay and cancellation definitions](https://www.bts.gov/topics/airlines-and-airports/understanding-reporting-causes-flight-delays-and-cancellations).

@@ -29,7 +29,7 @@ function fillSelect(id, options) {
 }
 function readFilters() {
   return { origin: element('origin').value, destination: element('destination').value,
-    date: element('travel-date').value, window: element('window').value };
+    date: element('travel-date').value, window: element('window').value, sort: element('ranking').value };
 }
 function applyUrl() {
   const query = new URLSearchParams(location.search);
@@ -38,6 +38,7 @@ function applyUrl() {
     element(id).value = values.includes(value) ? value : values.includes(fallback) ? fallback : values[0];
   }
   element('travel-date').value = validDate(query.get('date')) ? query.get('date') : today();
+  element('ranking').value = query.get('sort') === 'cancellation_rate' ? 'cancellation_rate' : 'delay_probability';
   showRoute(readFilters());
 }
 function showRoute(filters) {
@@ -77,7 +78,8 @@ async function compare(pushUrl) {
       if (!file) throw new Error('No history is available for this origin.');
       const response = await fetch(`./data/${file}`, { signal: controller.signal });
       if (!response.ok) throw new Error('Flight history could not be loaded. Please try again.');
-      historyRows = await response.json();
+      const payload = await response.json();
+      historyRows = payload.map(values => Object.fromEntries(settings.columns.map((key,i)=>[key,values[i]])));
       historyCache.set(filters.origin, historyRows);
     }
     if (controller.signal.aborted) return;
@@ -92,12 +94,14 @@ async function compare(pushUrl) {
     });
     const data = {rows, notes, table_html:FlightScoring.render(settings,rows), csv:FlightScoring.csv(rows)};
     const best = data.rows[0];
-    element('best-probability').textContent = `${(best.delay_probability * 100).toFixed(1)}%`;
+    const cancellationRanking = filters.sort === 'cancellation_rate';
+    element('best-probability').textContent = `${((cancellationRanking ? best.cancellation_rate : best.delay_probability) * 100).toFixed(1)}%`;
+    element('best-metric-label').textContent = cancellationRanking ? 'Lowest historical cancellation rate' : 'Lowest estimated delay chance';
     element('best-airline').textContent = best.airline_name;
     element('best-window').textContent = best.departure_label;
     element('leading-option').hidden = false;
     element('results-heading').textContent = `${filters.origin} to ${filters.destination}`;
-    element('results-date').textContent = `For ${formatDate(filters.date)}. Lowest estimated delay chance first.`;
+    element('results-date').textContent = `For ${formatDate(filters.date)}. ${cancellationRanking ? "Lowest historical cancellation rate" : "Lowest estimated delay chance"} first.`;
     // The browser renderer escapes all exported table values and links.
     element('results-table').innerHTML = data.table_html;
     for (const note of data.notes) {
@@ -153,6 +157,7 @@ async function initialize() {
   }
 }
 form.addEventListener('submit', (event) => { event.preventDefault(); compare(true); });
+element('ranking').addEventListener('change', () => compare(true));
 element('retry').addEventListener('click', initialize);
 window.addEventListener('popstate', () => {
   if (!settings) return;

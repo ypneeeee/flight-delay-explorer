@@ -27,7 +27,10 @@ class BrowserParityTests(unittest.TestCase):
                         date=f'2026-{int(month):02d}-{day:02d}'
                         for window in ['Any time','0600-0659']:
                             filters=dict(origin=origin,destination=destination,date=date,window=window)
-                            expected=rank_options(bundle,origin,destination,date,window).head(10)
+                            all_options=rank_options(bundle,origin,destination,date,window)
+                            expected=all_options.head(10)
+                            cancellation=all_options.sort_values(['cancellation_rate','delay_probability','Reporting_Airline','DepTimeBlk'],kind='stable').head(10)
+                            cases.append(dict(filters=dict(filters,sort='cancellation_rate'),history=history,expected=json.loads(cancellation.to_json(orient='records',double_precision=15))))
                             cases.append(dict(filters=filters,history=history,expected=json.loads(expected.to_json(orient='records',double_precision=15))))
             fixture=Path(directory)/'cases.json'
             fixture.write_text(json.dumps(dict(manifest=manifest,cases=cases)))

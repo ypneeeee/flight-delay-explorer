@@ -18,7 +18,7 @@ module and saves its fitted encoding and estimator together:
 
 ```bash
 python -m flight_explorer.train --data full_data_25q1_26q2.parquet
-python app.py
+python3 -m http.server 8001 --bind 127.0.0.1 --directory docs
 ```
 
 The default app training range covers more seasons than the original analysis.

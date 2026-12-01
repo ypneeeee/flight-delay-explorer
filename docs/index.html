@@ -39,7 +39,7 @@
           <h2 id="route-heading">Choose your route</h2>
           <dl class="route-details"><div><dt>Travel date</dt><dd id="selected-date">Choose a date</dd></div><div><dt>Departure window</dt><dd id="selected-window">Any time</dd></div></dl>
           <div class="leading-option" id="leading-option" hidden>
-            <div class="leading-probability"><strong id="best-probability"></strong><p>Lowest estimated delay chance</p></div>
+            <div class="leading-probability"><strong id="best-probability"></strong><p id="best-metric-label">Lowest estimated delay chance</p></div>
             <dl class="leading-details"><div><dt>Airline</dt><dd id="best-airline"></dd></div><div><dt>Departure window</dt><dd id="best-window"></dd></div></dl>
           </div>
         </section>
@@ -51,8 +51,9 @@
   </section>
   <section id="results" aria-label="Ranked historical flight options" hidden>
     <h3 id="results-heading"></h3>
+    <div class="field"><label for="ranking">Rank options by</label><select id="ranking"><option value="delay_probability">Delay chance — lowest first</option><option value="cancellation_rate">Cancellation rate — lowest first</option></select></div>
     <p class="caption" id="results-date"></p>
-    <p class="caption">Showing up to 10 historical options, ranked by estimated delay chance. Airline names open official booking or partner guidance; availability is not confirmed here.</p>
+    <p class="caption">Showing up to 10 historical options, ranked by your selected measure. Airline names open official booking or partner guidance; availability is not confirmed here.</p>
     <div id="results-table"></div>
     <a class="download secondary" id="download" download="flight-options.csv">Download top 10 results</a>
     <div id="carrier-notes" class="caption"></div>

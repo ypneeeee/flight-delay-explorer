@@ -81,28 +81,6 @@ class ExplorerIntegrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "seasonal"):
             rank_options(self.artifact, "LAX", "JFK", "2026-12-01")
 
-    def test_website_api_results_match_shared_scorer(self):
-        import json
-        from urllib.parse import urlencode
-        from flight_explorer.web import create_app
-        from tests_support import request
-        with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "model.joblib"
-            joblib.dump(self.artifact, path)
-            website = create_app(path)
-            query = {"origin": "LAX", "destination": "JFK", "date": "2026-01-05", "window": "Any time"}
-            status, _, body = request(website, "/api/search", urlencode(query))
-            self.assertEqual(status, "200 OK")
-            result = json.loads(body)
-            expected = rank_options(self.artifact, "LAX", "JFK", "2026-01-05").head(10)
-            np.testing.assert_allclose([row["delay_probability"] for row in result["rows"]], expected["delay_probability"], rtol=0, atol=1e-12)
-            self.assertEqual([row["Reporting_Airline"] for row in result["rows"]], expected["Reporting_Airline"].tolist())
-            self.assertEqual(result["table_html"].count('class="result-row'), len(expected))
-            query["window"] = "0600-0659"
-            status, _, body = request(website, "/api/search", urlencode(query))
-            self.assertEqual(status, "200 OK")
-            self.assertEqual({row["departure_label"] for row in json.loads(body)["rows"]}, {"6:00 AM to 6:59 AM"})
-
     def test_cause_reports_use_history_and_do_not_change_predictions(self):
         from flight_explorer.causes import CAUSE_COLUMNS
         frame = self.frame.copy()

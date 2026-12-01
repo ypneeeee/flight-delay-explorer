@@ -1,1 +1,0 @@
-[{"Origin":"BGM","Dest":"DTW","Reporting_Airline":"OO","DepTimeBlk":"1400-1459","historical_flights":232,"completed_samples":228,"cancelled_flights":3,"Distance":378.0,"cancellation_rate":0.012931034482759,"historical_cause":"Airline operations","cause_share":0.714561700072446,"cause_samples":45,"logit":-1.264027661546829}]

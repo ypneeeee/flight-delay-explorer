@@ -9,10 +9,20 @@ from pathlib import Path
 import pandas as pd
 
 from .model import DEFAULT_ARTIFACT, load_artifact
-from .presentation import AIRLINES
-from .web import options_payload
+from .presentation import AIRLINES, format_departure_window
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def options_payload(bundle):
+    """Browser controls and coverage come from the actual historical lookup."""
+    lookup, meta = bundle['lookup'], bundle['metadata']
+    origins = sorted(lookup['Origin'].unique().tolist())
+    windows = ['Any time'] + sorted(lookup['DepTimeBlk'].unique().tolist())
+    return {'status': 'ready', 'origins': origins,
+            'destinations': sorted(set(origins) | set(lookup['Dest'].unique())),
+            'windows': [{'value': value, 'label': format_departure_window(value)} for value in windows],
+            'metadata': {key: meta[key] for key in ['history_start', 'history_end', 'training_rows', 'min_samples']}}
 
 
 def export(bundle, output):
@@ -44,9 +54,10 @@ def export(bundle, output):
     data_dir.mkdir(exist_ok=True)
     manifest = options_payload(bundle)
     manifest.update(month_offsets=months, weekday_offsets=weekdays,
-                    months=bundle['metadata']['months'], airlines={k: asdict(v) for k,v in AIRLINES.items()}, shards={})
+                    columns=lookup.columns.tolist(), months=bundle['metadata']['months'], airlines={k: asdict(v) for k,v in AIRLINES.items()}, shards={})
     for origin, group in lookup.groupby('Origin', sort=True):
-        payload = group.to_json(orient='records', double_precision=15)
+        # Store column names once instead of repeating them for every row.
+        payload = group.to_json(orient='values', double_precision=15)
         name = f'{origin}-{hashlib.sha256(payload.encode()).hexdigest()[:12]}.json'
         (data_dir / name).write_text(payload)
         manifest['shards'][origin] = name

@@ -2,18 +2,20 @@
 (function (root) {
   'use strict';
   function rank(manifest, history, filters) {
+    if (history.length && Array.isArray(history[0])) history = history.map(values => Object.fromEntries(manifest.columns.map((key,i)=>[key,values[i]])));
     const date = new Date(`${filters.date}T00:00:00Z`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(filters.date) || Number.isNaN(date.getTime()) || date.toISOString().slice(0,10) !== filters.date || date.getUTCFullYear()<2000 || date.getUTCFullYear()>2100) throw new Error('Choose a valid travel date between 2000 and 2100.');
     if (filters.origin === filters.destination) throw new Error('Choose different origin and destination airports.');
     const month = date.getUTCMonth()+1, weekday = date.getUTCDay() || 7;
     if (!manifest.months.map(Number).includes(month)) throw new Error('Insufficient seasonal data for this month. Choose another month.');
+    const sortKey = filters.sort === "cancellation_rate" ? "cancellation_rate" : "delay_probability";
     const offset = manifest.month_offsets[month] + manifest.weekday_offsets[weekday];
     return history.filter(r => r.Origin === filters.origin && r.Dest === filters.destination && (filters.window === 'Any time' || r.DepTimeBlk === filters.window) && r.completed_samples >= manifest.metadata.min_samples).map(r => {
       const z=r.logit+offset;
       const probability = z >= 0 ? 1/(1+Math.exp(-z)) : Math.exp(z)/(1+Math.exp(z));
       const {logit, ...row} = r;
       return {...row, delay_probability:probability, airline_name:manifest.airlines[r.Reporting_Airline]?.name || r.Reporting_Airline, departure_label:manifest.windows.find(w=>w.value===r.DepTimeBlk)?.label || r.DepTimeBlk};
-    }).sort((a,b) => a.delay_probability-b.delay_probability || (a.Reporting_Airline < b.Reporting_Airline ? -1 : a.Reporting_Airline > b.Reporting_Airline ? 1 : 0) || (a.DepTimeBlk < b.DepTimeBlk ? -1 : a.DepTimeBlk > b.DepTimeBlk ? 1 : 0)).slice(0,10);
+    }).sort((a,b) => a[sortKey]-b[sortKey] || (sortKey === "cancellation_rate" ? a.delay_probability-b.delay_probability : 0) || (a.Reporting_Airline < b.Reporting_Airline ? -1 : a.Reporting_Airline > b.Reporting_Airline ? 1 : 0) || (a.DepTimeBlk < b.DepTimeBlk ? -1 : a.DepTimeBlk > b.DepTimeBlk ? 1 : 0)).slice(0,10);
   }
   const escape = value => String(value).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const percent = n => `${(n*100).toFixed(1)}%`;

@@ -1,1 +1,0 @@
-[{"Origin":"PQI","Dest":"BOS","Reporting_Airline":"B6","DepTimeBlk":"0001-0559","historical_flights":448,"completed_samples":440,"cancelled_flights":8,"Distance":332.0,"cancellation_rate":0.017857142857143,"historical_cause":"Insufficient cause data","cause_share":null,"cause_samples":26,"logit":-2.419914366987204}]
