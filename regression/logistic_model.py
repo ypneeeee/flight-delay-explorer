@@ -31,6 +31,36 @@ RARE_ORIGIN_MIN_COUNT = 1000   # origins with fewer flights become "Other"
 SEED = 42
 
 
+def prediction_features(frame):
+    """Date-derived booking features used by the saved prediction pipeline."""
+    categorical = [c for c in FEATURE_COLS if c not in {"Month", "DayOfWeek"}]
+    out = frame[categorical].astype(str).copy()
+    dates = pd.to_datetime(frame["FlightDate"], errors="raise")
+    out["Month"] = dates.dt.month.astype(str)
+    out["DayOfWeek"] = (dates.dt.dayofweek + 1).astype(str)
+    out["LogDist"] = np.log1p(frame["Distance"].astype(float))
+    return out
+
+
+def build_prediction_pipeline():
+    """The fitted booking-time model shared by analysis and the Streamlit app.
+
+    Keeps this analysis's feature specification. Destination is used to look up
+    route options and distance, but is not an independent model feature.
+    """
+    from sklearn.compose import ColumnTransformer
+    from sklearn.pipeline import Pipeline
+    from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
+    return Pipeline([
+        ("booking_features", FunctionTransformer(prediction_features)),
+        ("encoding", ColumnTransformer([
+            ("categorical", OneHotEncoder(handle_unknown="ignore", drop="first"), FEATURE_COLS),
+            ("distance", StandardScaler(), ["LogDist"]),
+        ])),
+        ("model", LogisticRegression(C=1e6, max_iter=1000, random_state=SEED)),
+    ])
+
+
 def prepare(df, min_origin_count=RARE_ORIGIN_MIN_COUNT):
     """Filter to modelable flights and merge rare origins into 'Other'.
     Does not modify the input DataFrame."""
@@ -57,7 +87,10 @@ def top_origins_subset(df, n=10):
 def build_X(df, columns=None):
     """One-hot encode features. If `columns` is given (from the training set),
     the output is aligned to exactly those columns."""
-    X = pd.get_dummies(df[FEATURE_COLS].astype(str), drop_first=True, dtype=float)
+    # On inference, create every present indicator before aligning to training.
+    # Dropping the inference batch's first category can erase a non-reference
+    # training category (including every category in a one-row app request).
+    X = pd.get_dummies(df[FEATURE_COLS].astype(str), drop_first=columns is None, dtype=float)
     X["LogDist"] = df["LogDist"].astype(float)
     if columns is not None:
         X = X.reindex(columns=columns, fill_value=0.0)
@@ -98,16 +131,25 @@ def odds_ratio_table(X, y, max_rows=200_000, seed=SEED):
 
 
 def fit_and_evaluate(df, cutoff, min_origin_count=RARE_ORIGIN_MIN_COUNT):
-    """Full pipeline: prepare -> time split -> fit -> evaluate -> odds ratios."""
-    df = prepare(df, min_origin_count)
-    train, test = time_split(df, cutoff)
+    """Split first; learn origin grouping and encoding from training only."""
+    raw_train, raw_test = time_split(df, cutoff)
+    keep_origins = raw_train["Origin"].value_counts()
+    keep_origins = keep_origins[keep_origins >= min_origin_count].index
+    train = prepare(raw_train, min_origin_count=1)
+    test = prepare(raw_test, min_origin_count=1)
+    train["Origin"] = train["Origin"].where(train["Origin"].isin(keep_origins), "Other")
+    test["Origin"] = test["Origin"].where(test["Origin"].isin(keep_origins), "Other")
+    # Use the same date-derived features for inference and odds-ratio analysis.
+    for part in (train, test):
+        dates = pd.to_datetime(part["FlightDate"])
+        part["Month"] = dates.dt.month
+        part["DayOfWeek"] = dates.dt.dayofweek + 1
     X_train = build_X(train)
-    X_test = build_X(test, columns=X_train.columns)
     y_train, y_test = train[TARGET].astype(int), test[TARGET].astype(int)
 
-    model = LogisticRegression(C=1e6, max_iter=1000, random_state=SEED)
-    model.fit(X_train, y_train)
-    p = model.predict_proba(X_test)[:, 1]
+    pipeline = build_prediction_pipeline()
+    pipeline.fit(train, y_train)
+    p = pipeline.predict_proba(test)[:, 1]
     base = np.full(len(y_test), y_train.mean())   # baseline: always predict train delay rate
 
     metrics = {
@@ -135,7 +177,10 @@ def main():
     df = pd.read_parquet(a.data, columns=NEEDED_COLS)
     d = pd.to_datetime(df["FlightDate"])
     df = df[(d >= a.start) & (d <= a.end)]
-    df = top_origins_subset(df, a.top_origins)
+    # Scope is selected using history only, before looking at the holdout.
+    historical, _ = time_split(df, a.cutoff)
+    origins = historical["Origin"].value_counts().head(a.top_origins).index
+    df = df[df["Origin"].isin(origins)]
     print(f"Subset rows: {len(df):,}")
 
     metrics, table = fit_and_evaluate(df, a.cutoff, min_origin_count=1)

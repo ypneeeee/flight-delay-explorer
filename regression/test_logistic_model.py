@@ -70,6 +70,13 @@ class UnitTests(unittest.TestCase):
         self.assertEqual(len(train), 4)
         self.assertEqual(len(test), 4)
 
+    def test_single_row_encoding_preserves_training_category(self):
+        train = lm.prepare(tiny_df(), min_origin_count=1)
+        encoded = lm.build_X(train)
+        for index in train.index:
+            single = lm.build_X(train.loc[[index]], columns=encoded.columns)
+            pd.testing.assert_frame_equal(single, encoded.loc[[index]])
+
     def test_ut5_top_origins_subset(self):
         df = pd.DataFrame({"Origin": ["A"] * 3 + ["B"] * 2 + ["C"]})
         out = lm.top_origins_subset(df, n=2)
