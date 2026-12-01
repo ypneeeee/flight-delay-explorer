@@ -1,0 +1,51 @@
+/* Hallmark · redesign: full · shape: app screen · genre: modern-minimal · theme: Dusk (by request) · dusk: fog/periwinkle-apricot/glass · posture: restrained · signature: slate flight comparison pane · nav: quiet masthead · footer: methodology disclosure · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, retained the route and estimated probability as the pane's focal content */
+:root {
+  --color-paper: #10121a;
+  --color-paper-2: #191c27;
+  --color-paper-3: #232735;
+  --color-ink: #f4f0e9;
+  --color-ink-2: #d0d5e0;
+  --color-muted: #a6aec0;
+  --color-rule: #343a4c;
+  --color-field-edge: #6f7890;
+  --color-accent: #ada4e8;
+  --color-accent-hover: #c4baf5;
+  --color-accent-ink: #222033;
+  --color-focus: #c4baf5;
+  --color-board: #191c27;
+  --color-board-ink: #f4f0e9;
+  --color-board-muted: #a6aec0;
+  --color-board-rule: #3b4051;
+  --color-figure: #ecc39a;
+  --color-top-option: #302c43;
+  --color-glass: oklch(22% 0.018 268 / 0.78);
+  --color-glass-edge: oklch(96% 0.006 75 / 0.14);
+  --color-transparent: transparent;
+  --color-photo-shade: oklch(17.5% 0.014 268 / 0.52);
+  --color-photo-soft: oklch(17.5% 0.014 268 / 0.26);
+  --color-form-glass: oklch(22% 0.018 268 / 0.88);
+  --font-display: "Wix Madefor Display", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Wix Madefor Text", ui-sans-serif, system-ui, sans-serif;
+  --text-sm: 0.875rem;
+  --text-body: 1rem;
+  --text-title: 1.44rem;
+  --text-display: 2.074rem;
+  --text-route: 2.986rem;
+  --text-route-mobile: 2.488rem;
+  --text-probability: 2.986rem;
+  --text-rank-one: 1.5rem;
+  --text-rank-two: 1.25rem;
+  --text-rank-three: 1.125rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --container: 80rem;
+  --radius-card: 18px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+  --glass-blur: 22px;
+}

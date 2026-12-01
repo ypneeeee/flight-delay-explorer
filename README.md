@@ -3,37 +3,37 @@ UCSD DSC200 project analyzing past U.S. flight delay on carriers, airports, quar
 
 ## Traveler website
 
-From the repository root, with Python 3.10 or newer:
+The published website is entirely static. JavaScript scores the saved logistic
+model in the browser, with historical summaries downloaded by origin. No Python
+server, API hosting, or frontend build tools are needed by visitors.
+
+Preview the exported website from the repository root:
 
 ```bash
-python -m pip install -r requirements.txt
 python app.py
 ```
 
-Open http://localhost:8000. The existing model bundle is reused; no retraining is
-needed to run the website. Use `python app.py --port 8001` to choose another port.
+Open http://localhost:8001. The `docs/` folder is the complete publishable website;
+GitHub Pages can serve it from the `main` branch's `/docs` folder.
 
-The frontend lives in `website/` and `styles/`. A Python server serves both the
-website and its same-origin JSON endpoints, `/api/options` and `/api/search`.
-There is no JavaScript build step. `app:application` is also exposed as a WSGI
-application for deployment with a production WSGI server. The bundled server is
-intended for local development; public hosting is configured separately.
-
-To rebuild the model when the source data changes:
+To update the data/model, install `requirements.txt`, train with the desired
+coverage, then regenerate the browser export:
 
 ```bash
 python -m flight_explorer.train --data full_data_25q1_26q2.parquet --top-origins 0
+python -m flight_explorer.export_browser
 ```
 
-Training exports `artifacts/flight_model.joblib`, a single bundle containing a
-fitted preprocessing pipeline, regularized logistic regression, route/airline/
-departure-window lookup, and coverage and holdout metrics. The app loads only
-this compact bundle; it does not load the source parquet or retrain on refresh.
-The server reloads the bundle on the next request after it is replaced. For a
-running server, build an updated bundle at a separate path and atomically replace
-the active file once training finishes. Set `FLIGHT_MODEL_PATH` to use another
-bundle location. Use the same dependency versions for training and serving. Load only trusted
-joblib files.
+After editing `website/`, `styles/`, or the background image, rerun the export
+command too. Commit the regenerated `docs/` files to publish updates. The export
+reuses the fitted preprocessing and coefficients, without retraining. It contains
+aggregated historical summaries and baseline model scores, never individual
+flight records or the original parquet. These exported values are public.
+Origin files use content hashes to keep caches consistent when data changes.
+
+Python remains the training and reference-scoring environment. The browser
+export is tested against its probabilities and rankings within 1e-12. Keep the
+same dependency versions for training and exporting; load only trusted joblib files.
 
 The default scope is the ten busiest origins in the training period, with history
 from January 2025 through March 2026 and an April–June 2026 holdout. Training uses

@@ -4,6 +4,7 @@ const form = element('route-search');
 let settings = null;
 let pending = null;
 let csvUrl = null;
+const historyCache = new Map();
 
 function today() {
   const now = new Date();
@@ -70,12 +71,26 @@ async function compare(pushUrl) {
   element('results').setAttribute('aria-busy', 'true');
   setStatus('Comparing historical options…');
   try {
-    const response = await fetch(`/api/search?${query}`, { signal: controller.signal, cache: 'no-store' });
-    const data = await response.json();
-    if (!response.ok || data.status !== 'ok') {
-      setStatus(data.message || 'The comparison could not be completed. Try again.', true);
+    let historyRows = historyCache.get(filters.origin);
+    if (!historyRows) {
+      const file = settings.shards[filters.origin];
+      if (!file) throw new Error('No history is available for this origin.');
+      const response = await fetch(`./data/${file}`, { signal: controller.signal });
+      if (!response.ok) throw new Error('Flight history could not be loaded. Please try again.');
+      historyRows = await response.json();
+      historyCache.set(filters.origin, historyRows);
+    }
+    if (controller.signal.aborted) return;
+    const rows = FlightScoring.rank(settings, historyRows, filters);
+    if (!rows.length) {
+      setStatus(`Insufficient data for this route or window. Each option needs at least ${settings.metadata.min_samples} completed flights. Try another window or route.`, true);
       return;
     }
+    const notes = [...new Set(rows.slice(0,3).map(r=>r.Reporting_Airline))].flatMap(code=>{
+      const airline=settings.airlines[code];
+      return airline?.note ? [{text:airline.note, partners:code==='YX'?['AA','DL','UA'].map(c=>({name:settings.airlines[c].name,url:settings.airlines[c].website})):[]}] : [];
+    });
+    const data = {rows, notes, table_html:FlightScoring.render(settings,rows), csv:FlightScoring.csv(rows)};
     const best = data.rows[0];
     element('best-probability').textContent = `${(best.delay_probability * 100).toFixed(1)}%`;
     element('best-airline').textContent = best.airline_name;
@@ -83,7 +98,7 @@ async function compare(pushUrl) {
     element('leading-option').hidden = false;
     element('results-heading').textContent = `${filters.origin} to ${filters.destination}`;
     element('results-date').textContent = `For ${formatDate(filters.date)}. Lowest estimated delay chance first.`;
-    // The same-origin server renders and HTML-escapes all table values and links.
+    // The browser renderer escapes all exported table values and links.
     element('results-table').innerHTML = data.table_html;
     for (const note of data.notes) {
       const paragraph = document.createElement('p');
@@ -104,7 +119,7 @@ async function compare(pushUrl) {
     element('results').hidden = false;
     setStatus('');
   } catch (error) {
-    if (error.name !== 'AbortError') setStatus('The server could not be reached. Check your connection and try comparing again.', true);
+    if (error.name !== 'AbortError') setStatus(error.message || 'Flight history could not be loaded. Please try again.', true);
   } finally {
     if (pending === controller) {
       pending = null;
@@ -119,7 +134,7 @@ async function initialize() {
   element('retry').hidden = true;
   setStatus('Loading flight history…');
   try {
-    const response = await fetch('/api/options', { cache: 'no-store' });
+    const response = await fetch('./data/manifest.json', { cache: 'no-cache' });
     const data = await response.json();
     if (!response.ok || data.status !== 'ready') throw new Error(data.message || 'Flight history could not be loaded.');
     settings = data;

@@ -1,0 +1,1 @@
+[{"Origin":"FMN","Dest":"DEN","Reporting_Airline":"OO","DepTimeBlk":"0001-0559","historical_flights":325,"completed_samples":324,"cancelled_flights":1,"Distance":289.0,"cancellation_rate":0.003076923076923,"historical_cause":"Airline operations","cause_share":0.752434508297902,"cause_samples":60,"logit":-2.373693870854759}]

@@ -1,0 +1,1 @@
+[{"Origin":"ADK","Dest":"ANC","Reporting_Airline":"AS","DepTimeBlk":"1400-1459","historical_flights":79,"completed_samples":75,"cancelled_flights":4,"Distance":1192.0,"cancellation_rate":0.050632911392405,"historical_cause":"Insufficient cause data","cause_share":null,"cause_samples":9,"logit":-0.947188572716701}]

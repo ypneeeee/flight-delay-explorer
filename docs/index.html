@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare historical airline and departure-window options by estimated arrival-delay risk and reported delay causes.">
+  <title>Flight Delay Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600&family=Wix+Madefor+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/app.css">
+  <script src="./website/scoring.js" defer></script>
+  <script src="./website/app.js" defer></script>
+</head>
+<body class="site">
+<main class="container">
+  <noscript><p class="message">Enable JavaScript to load flight history and compare options.</p></noscript>
+  <section class="flight-stage" aria-label="Flight comparison">
+    <header class="app-masthead">
+      <h1>Flight Delay Explorer</h1>
+      <p>Compare historical airline and departure-window options before you book.</p>
+    </header>
+    <div class="search-grid">
+      <div>
+        <form id="route-search" class="search-form">
+          <fieldset id="search-fields" disabled>
+            <div class="field"><label for="origin">Origin airport</label><select id="origin" name="origin" required><option value="">Loading…</option></select></div>
+            <div class="field"><label for="destination">Destination airport</label><select id="destination" name="destination" required><option value="">Loading…</option></select></div>
+            <div class="field"><label for="travel-date">Travel date</label><input id="travel-date" name="date" type="date" min="2000-01-01" max="2100-12-31" required></div>
+            <div class="field"><label for="window">Preferred departure window</label><select id="window" name="window" required aria-describedby="window-help"><option value="Any time">Any time</option></select><span id="window-help" class="field-help">Departure times are local to the origin airport.</span></div>
+            <button type="submit" id="compare-button">Compare options</button>
+          </fieldset>
+        </form>
+        <p class="caption" id="history-coverage"></p>
+      </div>
+      <div>
+        <section class="route-board" aria-label="Selected route">
+          <h2 id="route-heading">Choose your route</h2>
+          <dl class="route-details"><div><dt>Travel date</dt><dd id="selected-date">Choose a date</dd></div><div><dt>Departure window</dt><dd id="selected-window">Any time</dd></div></dl>
+          <div class="leading-option" id="leading-option" hidden>
+            <div class="leading-probability"><strong id="best-probability"></strong><p>Lowest estimated delay chance</p></div>
+            <dl class="leading-details"><div><dt>Airline</dt><dd id="best-airline"></dd></div><div><dt>Departure window</dt><dd id="best-window"></dd></div></dl>
+          </div>
+        </section>
+        <div class="comparison-empty" id="empty-state"><h3>Compare options</h3><p>Choose your route, date and departure window, then compare options.</p></div>
+        <p class="message" id="status" role="status" aria-live="polite">Loading flight history…</p>
+        <button id="retry" type="button" class="secondary" hidden>Retry loading history</button>
+      </div>
+    </div>
+  </section>
+  <section id="results" aria-label="Ranked historical flight options" hidden>
+    <h3 id="results-heading"></h3>
+    <p class="caption" id="results-date"></p>
+    <p class="caption">Showing up to 10 historical options, ranked by estimated delay chance. Airline names open official booking or partner guidance; availability is not confirmed here.</p>
+    <div id="results-table"></div>
+    <a class="download secondary" id="download" download="flight-options.csv">Download top 10 results</a>
+    <div id="carrier-notes" class="caption"></div>
+    <p class="caption">Delay means arriving at least 15 minutes late, conditional on a completed, non-diverted flight. Historical options are not a live flight schedule.</p>
+    <p class="caption">Historical causes describe past delayed flights, not the reason a future flight will be late. Shares refer to reported delay minutes, not the percentage of flights.</p>
+    <details class="methodology">
+      <summary>How to read these estimates</summary>
+      <p>Cause summaries pool the same route, airline and departure window across the historical period. They use completed, non-diverted flights arriving at least 15 minutes late, with complete nonnegative cause reports and positive reported minutes. At least 30 reported flights are required. Missing reports and all-zero reports are not treated as evidence of no delay cause. The leading cause’s share uses total minutes across all five reported causes as its denominator. The aviation-system category can include non-extreme weather. These summaries are not inputs to the prediction model.</p>
+      <p><a href="https://www.bts.gov/topics/airlines-and-airports/understanding-reporting-causes-flight-delays-and-cancellations" target="_blank" rel="noopener noreferrer">BTS delay-cause definitions</a></p>
+      <p>The date supplies month and weekday, not live weather or a timetable. Sample sizes cover the entire historical period for each route, airline and window, not only the selected month or weekday. Cancellation rates use all historical flights as their denominator, including cancellations.</p>
+      <p>The model was fitted on <span id="training-rows"></span> flights. The regression model uses airline, origin, departure window, month, weekday and distance. Destination selects route options and distance; it has no separate coefficient. Estimated rankings are historical comparisons, not guarantees.</p>
+    </details>
+  </section>
+</main>
+</body>
+</html>

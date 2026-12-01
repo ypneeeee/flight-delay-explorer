@@ -192,7 +192,7 @@ button:disabled, input:disabled, select:disabled { opacity: 0.55; cursor: not-al
 [hidden] { display: none !important; }
 body { margin: 0; }
 .container { margin-inline: auto; }
-:root { --sunset-image: url("/sunsetview.png"); }
+:root { --sunset-image: url("../sunsetview.png"); }
 .search-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-2xl); align-items: start; }
 fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: var(--space-md); min-width: 0; }
 .field { display: grid; gap: var(--space-xs); min-width: 0; }
