@@ -1,21 +1,38 @@
 # flight-delay-explorer
 UCSD DSC200 project analyzing past U.S. flight delay on carriers, airports, quarters, and incidents using Bureau of Transportation Statistics data. Aim to create a flight delay explorer for user to gather past flight summaries to better purchase and avoid delay as references.
 
-## Traveler app
+## Traveler website
 
 From the repository root, with Python 3.10 or newer:
 
 ```bash
 python -m pip install -r requirements.txt
-python -m flight_explorer.train --data full_data_25q1_26q2.parquet
-streamlit run app.py
+python app.py
+```
+
+Open http://localhost:8000. The existing model bundle is reused; no retraining is
+needed to run the website. Use `python app.py --port 8001` to choose another port.
+
+The frontend lives in `website/` and `styles/`. A Python server serves both the
+website and its same-origin JSON endpoints, `/api/options` and `/api/search`.
+There is no JavaScript build step. `app:application` is also exposed as a WSGI
+application for deployment with a production WSGI server. The bundled server is
+intended for local development; public hosting is configured separately.
+
+To rebuild the model when the source data changes:
+
+```bash
+python -m flight_explorer.train --data full_data_25q1_26q2.parquet --top-origins 0
 ```
 
 Training exports `artifacts/flight_model.joblib`, a single bundle containing a
 fitted preprocessing pipeline, regularized logistic regression, route/airline/
 departure-window lookup, and coverage and holdout metrics. The app loads only
 this compact bundle; it does not load the source parquet or retrain on refresh.
-Use the same dependency versions for training and serving. Load only trusted
+The server reloads the bundle on the next request after it is replaced. For a
+running server, build an updated bundle at a separate path and atomically replace
+the active file once training finishes. Set `FLIGHT_MODEL_PATH` to use another
+bundle location. Use the same dependency versions for training and serving. Load only trusted
 joblib files.
 
 The default scope is the ten busiest origins in the training period, with history
@@ -53,7 +70,7 @@ python -m unittest discover -s regression -v
 ```
 
 Tests check serialization, date features, denominators, insufficient data and
-probability/ranking parity between direct scoring and a submitted Streamlit form.
+probability/ranking parity between direct scoring and the website API.
 For a notebook comparison, use a route covered by the bundle:
 
 ```python

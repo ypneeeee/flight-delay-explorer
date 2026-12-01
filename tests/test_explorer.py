@@ -2,7 +2,6 @@
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
 
 import joblib
 import numpy as np
@@ -82,36 +81,27 @@ class ExplorerIntegrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "seasonal"):
             rank_options(self.artifact, "LAX", "JFK", "2026-12-01")
 
-    def test_streamlit_results_match_shared_scorer(self):
-        from streamlit.testing.v1 import AppTest
-        root = Path(__file__).resolve().parents[1]
+    def test_website_api_results_match_shared_scorer(self):
+        import json
+        from urllib.parse import urlencode
+        from flight_explorer.web import create_app
+        from tests_support import request
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "model.joblib"
             joblib.dump(self.artifact, path)
-            with patch.dict("os.environ", {"FLIGHT_MODEL_PATH": str(path)}):
-                app = AppTest.from_file(str(root / "app.py"), default_timeout=15).run()
-                app.selectbox[0].select("LAX")
-                app.selectbox[1].select("JFK")
-                app.date_input[0].set_value(pd.Timestamp("2026-01-05").date())
-                app.button[0].click().run()
-                self.assertEqual(len(app.exception), 0)
-                expected = rank_options(self.artifact, "LAX", "JFK", "2026-01-05")
-                actual = next(block.value for block in app.markdown if 'class="flight-results"' in block.value)
-                from flight_explorer.presentation import AIRLINES, format_departure_window
-                self.assertEqual(actual.count('class="result-row'), min(10, len(expected)))
-                positions = []
-                for _, row in expected.head(10).iterrows():
-                    cell = f'{row["delay_probability"]:.1%}'
-                    positions.append(actual.index(cell))
-                    self.assertIn(AIRLINES[row["Reporting_Airline"]].name, actual)
-                    self.assertIn(format_departure_window(row["DepTimeBlk"]), actual)
-                self.assertEqual(positions, sorted(positions))
-                app.selectbox[2].select("0600-0659")
-                app.button[0].click().run()
-                self.assertEqual(len(app.exception), 0)
-                actual = next(block.value for block in app.markdown if 'class="flight-results"' in block.value)
-                self.assertIn("6:00 AM to 6:59 AM", actual)
-                self.assertNotIn("6:00 PM", actual)
+            website = create_app(path)
+            query = {"origin": "LAX", "destination": "JFK", "date": "2026-01-05", "window": "Any time"}
+            status, _, body = request(website, "/api/search", urlencode(query))
+            self.assertEqual(status, "200 OK")
+            result = json.loads(body)
+            expected = rank_options(self.artifact, "LAX", "JFK", "2026-01-05").head(10)
+            np.testing.assert_allclose([row["delay_probability"] for row in result["rows"]], expected["delay_probability"], rtol=0, atol=1e-12)
+            self.assertEqual([row["Reporting_Airline"] for row in result["rows"]], expected["Reporting_Airline"].tolist())
+            self.assertEqual(result["table_html"].count('class="result-row'), len(expected))
+            query["window"] = "0600-0659"
+            status, _, body = request(website, "/api/search", urlencode(query))
+            self.assertEqual(status, "200 OK")
+            self.assertEqual({row["departure_label"] for row in json.loads(body)["rows"]}, {"6:00 AM to 6:59 AM"})
 
     def test_cause_reports_use_history_and_do_not_change_predictions(self):
         from flight_explorer.causes import CAUSE_COLUMNS

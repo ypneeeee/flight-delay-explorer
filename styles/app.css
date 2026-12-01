@@ -2,7 +2,7 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, retained the route as the main object rather than a generic stat grid */
 /* Hallmark · dismissed 29 · Dusk prescribes smoked glass on slate with a lit edge; this single route pane has no glow or nested glass */
 html, body { overflow-x: clip; }
-body, .stApp {
+body, .site {
   color: var(--color-ink);
   background: var(--color-paper);
   font-family: var(--font-body);
@@ -12,18 +12,17 @@ body, .stApp {
   scrollbar-color: var(--color-field-edge) var(--color-paper);
   font-synthesis: none;
 }
-[data-testid="stHeader"] { background: var(--color-paper); color: var(--color-ink); }
-.stMainBlockContainer {
+.container {
   max-width: var(--container);
   padding: var(--space-2xl) var(--space-xl);
 }
-.st-key-flight_stage {
+.flight-stage {
   position: relative;
   isolation: isolate;
   padding-top: var(--space-lg);
   padding-bottom: var(--space-2xl);
 }
-.st-key-flight_stage::before {
+.flight-stage::before {
   content: "";
   position: absolute;
   inset: calc(-1 * var(--space-2xl)) calc(-1 * var(--space-xl)) 0;
@@ -55,7 +54,7 @@ p { line-height: 1.55; text-wrap: pretty; }
 }
 .app-masthead h1 { font-size: var(--text-display); margin: 0 0 var(--space-sm); padding: 0; }
 .app-masthead p { color: var(--color-ink); margin: 0; max-width: 65ch; }
-[data-testid="stForm"] {
+.search-form {
   border: 0;
   padding: var(--space-lg);
   background: var(--color-form-glass);
@@ -63,21 +62,21 @@ p { line-height: 1.55; text-wrap: pretty; }
   border-radius: var(--radius-card);
   box-shadow: inset 0 1px 0 var(--color-glass-edge);
 }
-[data-testid="stWidgetLabel"] p { color: var(--color-ink-2); font-size: var(--text-sm); font-weight: 500; }
-input, [data-baseweb="select"] > div, [data-baseweb="input"] {
+.field label { color: var(--color-ink-2); font-size: var(--text-sm); font-weight: 500; }
+input, select {
   color: var(--color-ink);
   background: var(--color-paper-3);
   border-color: var(--color-field-edge);
   border-radius: var(--radius-control);
 }
-[data-baseweb="select"] > div, [data-baseweb="input"] {
+select, input {
   border: 1px solid var(--color-field-edge);
   min-height: 44px;
 }
-[data-baseweb="input"] input { background: var(--color-paper-3); }
-[data-baseweb="select"] > div:hover, [data-baseweb="input"]:hover { border-color: var(--color-accent); }
+input { background: var(--color-paper-3); }
+select:hover, input:hover { border-color: var(--color-accent); }
 button { min-height: 44px; white-space: nowrap; }
-[data-testid="stFormSubmitButton"] button {
+button[type="submit"] {
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-accent);
   color: var(--color-accent-ink);
@@ -88,7 +87,7 @@ button { min-height: 44px; white-space: nowrap; }
   margin-top: var(--space-xs);
   box-shadow: inset 0 1px 0 var(--color-glass-edge);
 }
-[data-testid="stFormSubmitButton"] button:hover {
+button[type="submit"]:hover {
   background: var(--color-accent-hover);
   border-color: var(--color-accent-hover);
   color: var(--color-accent-ink);
@@ -99,7 +98,7 @@ button:disabled, input:disabled, select:disabled { opacity: 0.55; cursor: not-al
   outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }
-[data-testid="stCaptionContainer"] p { color: var(--color-muted); font-size: var(--text-sm); }
+.caption { color: var(--color-muted); font-size: var(--text-sm); }
 .route-board {
   background: var(--color-glass);
   color: var(--color-board-ink);
@@ -139,9 +138,8 @@ button:disabled, input:disabled, select:disabled { opacity: 0.55; cursor: not-al
 .comparison-empty { padding: var(--space-xl) var(--space-xs); }
 .comparison-empty h3 { padding: 0; margin: 0 0 var(--space-sm); }
 .comparison-empty p { max-width: 45ch; color: var(--color-muted); margin: 0; }
-[data-testid="stDataFrame"] { border-top: 1px solid var(--color-rule); border-radius: var(--radius-control); }
-[data-testid="stExpander"] { border: 0; border-top: 1px solid var(--color-rule); border-radius: 0; }
-[data-testid="stExpander"] p { max-width: 75ch; }
+.methodology { border: 0; border-top: 1px solid var(--color-rule); border-radius: 0; }
+.methodology p { max-width: 75ch; }
 ::selection { color: var(--color-accent-ink); background: var(--color-accent); }
 .flight-results { width: 100%; border-collapse: collapse; color: var(--color-ink); font-variant-numeric: tabular-nums; }
 .flight-results th { padding: var(--space-md) var(--space-sm); font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); text-align: left; border-bottom: 1px solid var(--color-rule); }
@@ -159,9 +157,9 @@ button:disabled, input:disabled, select:disabled { opacity: 0.55; cursor: not-al
 .flight-results .rank-cell { color: var(--color-muted); font-size: var(--text-sm); }
 .flight-results .mobile-rank { display: none; }
 @media (max-width: 60rem) {
-  [data-testid="stHorizontalBlock"] { flex-direction: column; gap: var(--space-lg); }
-  [data-testid="stColumn"] { width: 100%; flex: 1 1 auto; min-width: 0; }
-  .st-key-flight_stage [data-testid="stCaptionContainer"] {
+  .search-grid { flex-direction: column; gap: var(--space-lg); }
+  .search-grid > * { width: 100%; flex: 1 1 auto; min-width: 0; }
+  .flight-stage .caption {
     background: var(--color-form-glass);
     padding: var(--space-sm) var(--space-md);
     border-radius: var(--radius-control);
@@ -176,16 +174,42 @@ button:disabled, input:disabled, select:disabled { opacity: 0.55; cursor: not-al
   .flight-results .mobile-rank { display: inline; margin-right: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
 }
 @media (max-width: 40rem) {
-  .stMainBlockContainer { padding: var(--space-2xl) var(--space-md) var(--space-lg); }
+  .container { padding: var(--space-2xl) var(--space-md) var(--space-lg); }
   .app-masthead h1 { font-size: var(--text-title); }
   .route-board { padding: var(--space-lg); }
   .route-board h2 { font-size: var(--text-route-mobile); }
   .route-details { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
   .leading-option { grid-template-columns: minmax(0, 1fr); }
   .leading-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .st-key-flight_stage::before {
+  .flight-stage::before {
     inset-inline: calc(-1 * var(--space-md));
     background-position: center, 56% center;
   }
 }
 @media (prefers-reduced-motion: reduce) { button:active { transform: none; } }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+.container { margin-inline: auto; }
+:root { --sunset-image: url("/sunsetview.png"); }
+.search-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-2xl); align-items: start; }
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: var(--space-md); min-width: 0; }
+.field { display: grid; gap: var(--space-xs); min-width: 0; }
+input, select { width: 100%; padding: var(--space-sm); font: inherit; color-scheme: dark; }
+option { color: var(--color-ink); background: var(--color-paper-3); }
+.field-help { font-size: var(--text-sm); color: var(--color-muted); line-height: 1.5; }
+button { font: inherit; cursor: pointer; }
+button[type="submit"] { width: 100%; }
+.caption { color: var(--color-muted); font-size: var(--text-sm); line-height: 1.55; }
+.message { padding: var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius-control); color: var(--color-ink-2); background: var(--color-paper-2); }
+.message.is-error { border-color: var(--color-figure); }
+.secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius-control); color: var(--color-ink); background: var(--color-transparent); text-decoration: none; font-size: var(--text-body); }
+.secondary:hover { background: var(--color-paper-3); }
+.download { margin-block: var(--space-lg) var(--space-xs); }
+a { color: var(--color-accent); }
+a:hover { color: var(--color-accent-hover); }
+.methodology { margin-top: var(--space-lg); padding-top: var(--space-md); }
+.methodology summary { cursor: pointer; padding: var(--space-sm) 0; min-height: 44px; }
+#results > h3 { margin: 0 0 var(--space-md); }
+@media (max-width: 60rem) { .search-grid { grid-template-columns: minmax(0, 1fr); } }

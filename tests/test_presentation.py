@@ -1,7 +1,7 @@
 """Booking destinations and clock-label edge cases."""
 import unittest
 
-from flight_explorer.presentation import AIRLINES, format_departure_window, top_booking_links
+from flight_explorer.presentation import AIRLINES, format_departure_window
 from flight_explorer.results import render_results_table
 
 
@@ -40,11 +40,6 @@ class PresentationTests(unittest.TestCase):
         self.assertEqual(AIRLINES["OH"].website, AIRLINES["AA"].website)
         self.assertIn("skywest.com", AIRLINES["OO"].website)
         self.assertIn("spiritrestructuring.com", AIRLINES["NK"].website)
-
-    def test_links_stop_after_three_and_unknowns_are_not_invented(self):
-        codes = ["AA", "DL", "WN", "UA"]
-        self.assertEqual(top_booking_links(codes), [AIRLINES[c].website for c in codes[:3]] + [None])
-        self.assertEqual(top_booking_links(["UNKNOWN"]), [None])
 
     def test_departure_labels_include_midnight_noon_and_evening(self):
         cases = {

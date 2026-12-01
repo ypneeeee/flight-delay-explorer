@@ -13,12 +13,12 @@ The analysis uses airline, origin, month, weekday, departure window and log-dist
 to model arrival delay >=15 minutes among completed, non-diverted flights.
 Its associations are not causal effects, and odds ratios are not probability ratios.
 
-The Streamlit app's training command uses `build_prediction_pipeline()` in this
+The website's training command uses `build_prediction_pipeline()` in this
 module and saves its fitted encoding and estimator together:
 
 ```bash
 python -m flight_explorer.train --data full_data_25q1_26q2.parquet
-streamlit run app.py
+python app.py
 ```
 
 The default app training range covers more seasons than the original analysis.

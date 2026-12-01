@@ -43,7 +43,7 @@ def prediction_features(frame):
 
 
 def build_prediction_pipeline():
-    """The fitted booking-time model shared by analysis and the Streamlit app.
+    """The fitted booking-time model shared by analysis and the website.
 
     Keeps this analysis's feature specification. Destination is used to look up
     route options and distance, but is not an independent model feature.

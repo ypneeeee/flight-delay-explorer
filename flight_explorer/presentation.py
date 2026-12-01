@@ -34,11 +34,6 @@ AIRLINES = {
 }
 
 
-def airline_label(code):
-    airline = AIRLINES.get(code)
-    return airline.name if airline else str(code)
-
-
 def format_departure_window(window):
     """Convert BTS clock blocks only for presentation, including midnight/noon."""
     value = str(window)
@@ -57,9 +52,3 @@ def format_departure_window(window):
         return f"{clock(value[:4])} to {clock(value[5:])}"
     except ValueError:
         return value
-
-
-def top_booking_links(codes):
-    """Only the first three ranked rows receive links; unknown codes stay blank."""
-    return [AIRLINES[code].website if i < 3 and code in AIRLINES else None
-            for i, code in enumerate(codes)]
