@@ -48,6 +48,10 @@ for(const c of cases){
  });
  if(actual.length && !scoring.render(manifest,actual).includes('class="flight-results"')) throw Error('No table');
 }
+const example={Reporting_Airline:'AA',airline_name:'American Airlines',departure_label:'6:00 AM to 6:59 AM',delay_probability:.1,cancellation_rate:.01,completed_samples:100,historical_flights:101,flight_codes:['AA1','AA2','AA3','AA4']};
+const html=scoring.render(manifest,[example]);
+if(!html.includes('Historical codes: AA1, AA2, AA3') || !html.includes('Show all 4 codes') || !html.includes('AA4')) throw Error('Flight codes missing');
+if(!scoring.csv([example]).includes('AA1,AA2,AA3,AA4')) throw Error('CSV flight codes missing');
 if(max>1e-12) throw Error('Probability error '+max);
 console.log(JSON.stringify({cases:cases.length,max_error:max}));
 """

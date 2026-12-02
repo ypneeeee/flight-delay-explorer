@@ -26,10 +26,12 @@
     return '<table class="flight-results" aria-label="Top ten historical flight options"><thead><tr>'+headings.map(h=>`<th scope="col">${h}</th>`).join('')+'</tr></thead><tbody>'+rows.map((r,i)=>{
       const airline=manifest.airlines[r.Reporting_Airline];
       const name=airline ? `<a href="${escape(airline.website)}" target="_blank" rel="noopener noreferrer" title="${escape(airline.note || 'Search availability on the official airline website')}">${escape(r.airline_name)}</a>` : escape(r.airline_name);
+      const codes = Array.isArray(r.flight_codes) ? r.flight_codes : [];
+      const codesHtml = codes.length ? `<small class="flight-codes">Historical codes: ${codes.slice(0,3).map(escape).join(', ')}</small>` + (codes.length>3 ? `<details class="flight-code-details"><summary>Show all ${codes.length} codes</summary><small>${codes.map(escape).join(', ')}</small></details>` : '') : '<small class="flight-codes">Flight codes unavailable</small>';
       let cause=escape(r.historical_cause || 'Insufficient cause data');
       if (r.cause_share !== null && Number.isFinite(r.cause_share)) cause+=`<small>${(r.cause_share*100).toFixed(0)}% of reported delay minutes</small>`;
       cause+=`<small>${count(r.cause_samples || 0)} flights with cause reports</small>`;
-      const cells=[i+1,`<span class="mobile-rank">#${i+1}</span>${name}`,escape(r.departure_label),percent(r.delay_probability),cause,percent(r.cancellation_rate),`${count(r.completed_samples)}<small>${count(r.historical_flights)} total historical flights</small>`];
+      const cells=[i+1,`<span class="mobile-rank">#${i+1}</span>${name}${codesHtml}`,escape(r.departure_label),percent(r.delay_probability),cause,percent(r.cancellation_rate),`${count(r.completed_samples)}<small>${count(r.historical_flights)} total historical flights</small>`];
       return `<tr class="result-row rank-${i<3?i+1:'standard'}">`+cells.map((v,j)=>`<td class="${classes[j]}" data-label="${headings[j]}">${v}</td>`).join('')+'</tr>';
     }).join('')+'</tbody></table>';
   }

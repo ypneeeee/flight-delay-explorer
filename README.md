@@ -87,7 +87,9 @@ before being cited as current model results. See the
    cancellation rate, lowest first. Cancellation-rate ties use delay chance.
 4. Review completed-flight sample sizes, cancellation rates, and historical
    reported delay causes alongside predictions.
-5. Follow airline-name links to official booking or partner guidance, or download
+5. Review historical reporting-carrier flight codes after each airline link. Multiple
+   codes can share a row; confirm the exact operating flight with the airline.
+6. Follow airline-name links to official booking or partner guidance, or download
    the displayed results as CSV.
 
 The first three options receive progressively stronger visual emphasis. Departure
@@ -208,3 +210,15 @@ probability tolerance of `1e-12`.
 [Bureau of Transportation Statistics — Airline On-Time Performance](https://www.transtats.bts.gov/ONTIME/)
 provides the underlying flight records. Reported cause categories follow
 [BTS delay and cancellation definitions](https://www.bts.gov/topics/airlines-and-airports/understanding-reporting-causes-flight-delays-and-cancellations).
+
+To enrich an existing bundle with historical flight codes without refitting:
+
+```bash
+python -m flight_explorer.flight_codes --data full_data_25q1_26q2.parquet
+python -m flight_explorer.export_browser
+```
+
+Codes combine the reporting airline with `Flight_Number_Reporting_Airline`
+(e.g. `AA1`). They use the bundle's historical date range and are grouped by
+route, airline and departure window. They do not establish a current schedule
+or identify the marketing codeshare flight number.

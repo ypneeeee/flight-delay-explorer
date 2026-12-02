@@ -1,11 +1,12 @@
 """Booking features and historical counts, independent of the model runtime."""
 import numpy as np
 import pandas as pd
+from .flight_codes import NUMBER_COLUMN, summarize_flight_codes, attach_codes
 from .causes import CAUSE_COLUMNS, cause_totals, summarize_causes
 
 KEYS = ["Origin", "Dest", "Reporting_Airline", "DepTimeBlk"]
 CATEGORIES = KEYS + ["Month", "DayOfWeek"]
-COLUMNS = KEYS + ["FlightDate", "Distance", "Cancelled", "Diverted", "ArrDelayGE15"] + CAUSE_COLUMNS
+COLUMNS = KEYS + ["FlightDate", "Distance", "Cancelled", "Diverted", "ArrDelayGE15"] + CAUSE_COLUMNS + [NUMBER_COLUMN]
 
 
 def booking_features(frame):
@@ -46,4 +47,4 @@ def build_lookup(history):
     lookup = lookup.merge(summary, on=KEYS, how="left", validate="one_to_one")
     lookup["historical_cause"] = lookup["historical_cause"].fillna("Insufficient cause data")
     lookup["cause_samples"] = lookup["cause_samples"].fillna(0).astype(int)
-    return lookup
+    return attach_codes(lookup, summarize_flight_codes(history))
