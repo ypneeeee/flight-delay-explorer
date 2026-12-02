@@ -218,3 +218,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# large data and generated files
+full_data_*.parquet
+artifacts/
+reports/scaling/tmp_*/
+.tmp/
+.ipynb_checkpoints/

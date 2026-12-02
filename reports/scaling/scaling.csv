@@ -1,0 +1,12 @@
+fraction,rows,step,seconds,peak_rss_mb
+0.01,104900,load_parquet,4.17,6325
+0.01,104900,build_lookup,0.64,6346
+0.01,104900,train_model,1.78,6346
+0.1,1048999,load_parquet,4.14,6362
+0.1,1048999,build_lookup,7.57,6484
+0.1,1048999,train_model,13.24,6484
+1.0,10489992,load_parquet,4.09,6337
+1.0,10489992,build_lookup,44.17,10477
+1.0,10489992,train_model,48.57,10923
+1.0,,preliminary_eda,7.15,
+1.0,,subset_eda,5.19,
