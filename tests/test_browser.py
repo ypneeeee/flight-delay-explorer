@@ -7,12 +7,15 @@ import tempfile
 import unittest
 
 from flight_explorer.export_browser import export
-from flight_explorer.model import load_artifact, rank_options
+from flight_explorer.model import DEFAULT_ARTIFACT, load_artifact, rank_options
 
 ROOT = Path(__file__).resolve().parents[1]
-NODE = shutil.which('node') or '/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node'
+NODE = shutil.which('node')
+ARTIFACT = Path(DEFAULT_ARTIFACT)
 
 
+@unittest.skipUnless(NODE, 'node not on PATH (skipped in CI)')
+@unittest.skipUnless(ARTIFACT.exists(), 'trained model artifact not present (skipped in CI)')
 class BrowserParityTests(unittest.TestCase):
     def test_exported_browser_model_matches_saved_pipeline(self):
         bundle = load_artifact()
