@@ -138,14 +138,82 @@ public; the original flight-level parquet is not part of the website export.
 self-contained publishing output. Keep both: editing sources requires
 regenerating the output before deployment.
 
-## Reproduce and update the project
+## Install and run
 
-For analysis, training, or exporting, use Python 3.10 or newer and install the
-project dependencies:
+### Preview the website (no dataset or model required)
+
+Clone the repository, then serve its already exported website:
 
 ```bash
-python -m pip install -r requirements.txt
+git clone https://github.com/ypneeeee/flight-delay-explorer.git
+cd flight-delay-explorer
+python3 -m http.server 8001 --bind 127.0.0.1 --directory docs
 ```
+
+Open **[http://localhost:8001](http://localhost:8001)**. Choose LAX → JFK,
+December 15, 2026, and “Any time”, then click **Compare options**. A successful
+run shows ranked results, historical flight codes, and a CSV download. Keep the
+terminal running; press **Control+C** to stop. Do not open `index.html` directly
+with a `file://` URL, because the page needs HTTP to load its JSON data.
+
+The static preview uses only Python's standard library. Visitors to the live
+website do not need Python, Node.js, or any installation.
+
+### Pinned environment for analysis, training, and tests
+
+The tested environment is **CPython 3.9.6** (`.python-version`) and
+**Node.js 24.22.1** (`.node-version`, needed only for browser parity tests).
+`requirements.txt` pins Python packages and their runtime dependencies with exact
+`==` versions, including the EDA plotting and query packages. Use these versions
+when reproducing the saved model; installing with another Python version may
+change package compatibility. Version files record the runtimes; install or
+select those runtimes before running the commands below.
+
+From the repository root, create an isolated environment:
+
+```bash
+python3.9 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python --version
+node --version
+```
+
+On Windows, use `py -3.9 -m venv .venv` and activate with
+`.venv\Scripts\Activate.ps1` in PowerShell. Confirm the runtime patch versions
+match those above. Node.js is unnecessary for EDA, training, or static hosting.
+
+The pinned environment uses scikit-learn for regression coefficients.
+`statsmodels` is optional and is not installed by this requirements file;
+regression odds-ratio confidence intervals are therefore unavailable in this
+environment. The website probability model does not depend on statsmodels.
+
+## Reproduce and update the project
+
+### Obtain the source data
+
+Download the combined parquet ZIP from the project's
+[full-data release](https://github.com/ypneeeee/flight-delay-explorer/releases/download/full-data/full_data_25q1_26q2.parquet.zip)
+(the same URL is recorded in `data/full_data_download`). Extract
+`full_data_25q1_26q2.parquet` into the repository root. Access to the repository
+release may be required. This dataset and the fitted joblib bundle are separate
+from the static website export; a fresh clone can preview the website without them.
+Rebuilding the full dataset summaries can require substantial memory and time.
+
+### Run the analysis
+
+```bash
+python -m analysis.preliminary_eda --data full_data_25q1_26q2.parquet
+python -m analysis.subset_eda --data full_data_25q1_26q2.parquet
+python -m regression.logistic_model --data full_data_25q1_26q2.parquet --out regression/reports/logistic
+```
+
+The EDA commands regenerate reports under `reports/preliminary_eda/` and
+`reports/subset_eda/`. The regression command writes its metrics and odds-ratio
+tables under `regression/reports/logistic/`; its midterm defaults differ from
+website training, as explained above.
+
+### Train and export the website model
 
 Provide the combined source parquet at the repository root, or pass its path with
 `--data`. Train with all origins and export the fitted bundle for the browser:
@@ -186,9 +254,16 @@ python -m unittest discover -s regression -v
 
 Tests cover feature construction, outcome denominators, historical-only cause
 summaries, insufficient data, serialization, and browser/Python parity. Browser
-parity checks require Node.js and the saved model bundle. They compare both ranking
+parity checks require Node.js on `PATH` and the saved model bundle. On a fresh
+clone, run the training command above first to create
+`artifacts/flight_model.joblib`; otherwise the real-model parity test cannot run. They compare both ranking
 modes across months, weekdays, routes, and departure-window filters, with a
 probability tolerance of `1e-12`.
+
+The implementation is organized into importable functions and modules: training
+and feature construction live in `flight_explorer/`, regression in `regression/`,
+EDA in `analysis/`, and browser scoring in `website/scoring.js`. Reproduction does
+not require executing a notebook or manually running notebook cells.
 
 ## Repository structure
 
