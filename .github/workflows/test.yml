@@ -1,0 +1,34 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+          cache: pip
+
+      - name: Install pinned dependencies
+        run: pip install -r requirements.txt
+
+      # Small-data tests only. Tests that need the full parquet, the trained
+      # model artifact, or node skip themselves when those are absent.
+      - name: Unit and functional tests (tests/)
+        run: python -m unittest discover -s tests -v 2>&1 | tee test_output_tests.txt; exit ${PIPESTATUS[0]}
+
+      - name: Regression model tests (regression/)
+        run: python -m unittest discover -s regression -v 2>&1 | tee test_output_regression.txt; exit ${PIPESTATUS[0]}
+
+      - name: Save test output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-output
+          path: test_output_*.txt
