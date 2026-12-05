@@ -1,7 +1,7 @@
 # Performance budget and scaling results
 
 Source: `scripts/scaling.py` -> `reports/scaling/scaling.csv` (full file: 10,489,992 rows x 41 columns).
-Hardware / OS / RAM: **[fill in the machine the benchmark ran on]**. One run per size, no repeats.
+Hardware / OS / RAM: 8 CPU cores, 16 GB RAM (UCSD DSMLP Jupyter container, Linux, Python 3.11). One run per size, no repeats.
 
 ## Measurements
 
