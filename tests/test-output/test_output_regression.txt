@@ -1,0 +1,23 @@
+test_ft1_end_to_end (test_logistic_model.FunctionalTests) ... /opt/hostedtoolcache/Python/3.9.25/x64/lib/python3.9/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+ok
+test_ft2_reproducible (test_logistic_model.FunctionalTests) ... /opt/hostedtoolcache/Python/3.9.25/x64/lib/python3.9/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.9.25/x64/lib/python3.9/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+ok
+test_ft3_no_time_leakage (test_logistic_model.FunctionalTests) ... ok
+test_ft4_planted_effect (test_logistic_model.FunctionalTests) ... /opt/hostedtoolcache/Python/3.9.25/x64/lib/python3.9/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+ok
+test_single_row_encoding_preserves_training_category (test_logistic_model.UnitTests) ... ok
+test_ut1_filter (test_logistic_model.UnitTests) ... ok
+test_ut2_rare_origin_merge (test_logistic_model.UnitTests) ... ok
+test_ut3_no_leakage_columns (test_logistic_model.UnitTests) ... ok
+test_ut4_time_split (test_logistic_model.UnitTests) ... ok
+test_ut5_top_origins_subset (test_logistic_model.UnitTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.345s
+
+OK
