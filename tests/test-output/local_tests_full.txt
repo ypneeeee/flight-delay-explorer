@@ -1,0 +1,133 @@
+##### tests.test_browser
+test_exported_browser_model_matches_saved_pipeline (tests.test_browser.BrowserParityTests.test_exported_browser_model_matches_saved_pipeline) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 25.346s
+
+OK
+{"cases":1008,"max_error":7.216449660063518e-16}
+##### tests.test_causes
+test_denominator_is_reported_minutes_not_flight_count (tests.test_causes.CauseTests.test_denominator_is_reported_minutes_not_flight_count) ... ok
+test_low_support_missing_columns_and_ties (tests.test_causes.CauseTests.test_low_support_missing_columns_and_ties) ... ok
+test_negative_or_infinite_reports_are_excluded (tests.test_causes.CauseTests.test_negative_or_infinite_reports_are_excluded) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.060s
+
+OK
+##### tests.test_data_contract.MiniContract
+test_cancelled_and_diverted_have_null_labels (tests.test_data_contract.MiniContract.test_cancelled_and_diverted_have_null_labels) ... ok
+test_column_count_and_required_columns (tests.test_data_contract.MiniContract.test_column_count_and_required_columns) ... ok
+test_date_range (tests.test_data_contract.MiniContract.test_date_range) ... ok
+test_departure_blocks_are_valid (tests.test_data_contract.MiniContract.test_departure_blocks_are_valid) ... ok
+test_distance_positive (tests.test_data_contract.MiniContract.test_distance_positive) ... ok
+test_flags_are_binary_or_null (tests.test_data_contract.MiniContract.test_flags_are_binary_or_null) ... ok
+test_types (tests.test_data_contract.MiniContract.test_types) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.097s
+
+OK
+##### tests.test_data_contract.FullContract
+test_cancelled_and_diverted_have_null_labels (tests.test_data_contract.FullContract.test_cancelled_and_diverted_have_null_labels) ... ok
+test_column_count_and_required_columns (tests.test_data_contract.FullContract.test_column_count_and_required_columns) ... ok
+test_date_range (tests.test_data_contract.FullContract.test_date_range) ... ok
+test_departure_blocks_are_valid (tests.test_data_contract.FullContract.test_departure_blocks_are_valid) ... ok
+test_distance_positive (tests.test_data_contract.FullContract.test_distance_positive) ... ok
+test_flags_are_binary_or_null (tests.test_data_contract.FullContract.test_flags_are_binary_or_null) ... ok
+test_row_count (tests.test_data_contract.FullContract.test_row_count) ... ok
+test_types (tests.test_data_contract.FullContract.test_types) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 21.729s
+
+OK
+##### tests.test_explorer
+/home/til139/.local/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+test_cause_reports_use_history_and_do_not_change_predictions (tests.test_explorer.ExplorerIntegrationTests.test_cause_reports_use_history_and_do_not_change_predictions) ... /home/til139/.local/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/til139/.local/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/til139/.local/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+ok
+test_date_features_use_bts_weekdays_and_no_outcomes (tests.test_explorer.ExplorerIntegrationTests.test_date_features_use_bts_weekdays_and_no_outcomes) ... ok
+test_export_and_app_scoring_match_training (tests.test_explorer.ExplorerIntegrationTests.test_export_and_app_scoring_match_training) ... ok
+test_lookup_excludes_holdout_but_includes_cancellations (tests.test_explorer.ExplorerIntegrationTests.test_lookup_excludes_holdout_but_includes_cancellations) ... ok
+test_missing_route_sparse_options_and_window (tests.test_explorer.ExplorerIntegrationTests.test_missing_route_sparse_options_and_window) ... ok
+test_model_uses_regression_feature_specification (tests.test_explorer.ExplorerIntegrationTests.test_model_uses_regression_feature_specification) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.308s
+
+OK
+##### tests.test_features
+test_booking_date_and_leakage_contract (tests.test_features.FeatureTests.test_booking_date_and_leakage_contract) ... ok
+test_counts_include_cancelled_and_diverted_flights (tests.test_features.FeatureTests.test_counts_include_cancelled_and_diverted_flights) ... ok
+test_filters_invalid_outcomes_and_features (tests.test_features.FeatureTests.test_filters_invalid_outcomes_and_features) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.046s
+
+OK
+##### tests.test_flight_codes
+test_codes_are_deduplicated_numeric_and_option_specific (tests.test_flight_codes.FlightCodeTests.test_codes_are_deduplicated_numeric_and_option_specific) ... ok
+test_missing_column_does_not_invent_codes (tests.test_flight_codes.FlightCodeTests.test_missing_column_does_not_invent_codes) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.017s
+
+OK
+##### tests.test_mini_fixture.FT01EdaArtifacts
+test_both_pipelines_on_full_data (tests.test_mini_fixture.FT01EdaArtifacts.test_both_pipelines_on_full_data) ... ok
+test_focused_eda_on_mini (tests.test_mini_fixture.FT01EdaArtifacts.test_focused_eda_on_mini) ... ok
+test_nationwide_eda_on_mini (tests.test_mini_fixture.FT01EdaArtifacts.test_nationwide_eda_on_mini)
+KNOWN LIMITATION: preliminary_eda.py ranks airlines only if they have >= 100,000 ... expected failure
+
+----------------------------------------------------------------------
+Ran 3 tests in 24.845s
+
+OK (expected failures=1)
+##### tests.test_mini_fixture.FullDataChecks
+test_flag_matches_minutes_and_null_stays_null (tests.test_mini_fixture.FullDataChecks.test_flag_matches_minutes_and_null_stays_null) ... ok
+test_ranges (tests.test_mini_fixture.FullDataChecks.test_ranges) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.956s
+
+OK
+##### tests.test_mini_fixture.UT01EligibleDelayRate
+test_denominator_excludes_cancelled_diverted_and_unlabeled (tests.test_mini_fixture.UT01EligibleDelayRate.test_denominator_excludes_cancelled_diverted_and_unlabeled) ... ok
+test_eda_sql_rule_gives_same_rate (tests.test_mini_fixture.UT01EligibleDelayRate.test_eda_sql_rule_gives_same_rate) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.874s
+
+OK
+##### tests.test_mini_fixture.UT02ThresholdAndNullHandling
+test_boundary_values (tests.test_mini_fixture.UT02ThresholdAndNullHandling.test_boundary_values) ... ok
+test_missing_delay_stays_missing (tests.test_mini_fixture.UT02ThresholdAndNullHandling.test_missing_delay_stays_missing) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.066s
+
+OK
+##### tests.test_mini_fixture.UT03RouteFiltering
+test_missing_route_returns_no_options (tests.test_mini_fixture.UT03RouteFiltering.test_missing_route_returns_no_options) ... ok
+test_probabilities_are_valid (tests.test_mini_fixture.UT03RouteFiltering.test_probabilities_are_valid) ... ok
+test_reverse_route_is_different (tests.test_mini_fixture.UT03RouteFiltering.test_reverse_route_is_different) ... ok
+test_san_to_lax_returns_only_san_to_lax (tests.test_mini_fixture.UT03RouteFiltering.test_san_to_lax_returns_only_san_to_lax) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.242s
+
+OK
+##### tests.test_presentation
+test_all_dataset_carriers_have_official_destinations (tests.test_presentation.PresentationTests.test_all_dataset_carriers_have_official_destinations) ... ok
+test_departure_labels_include_midnight_noon_and_evening (tests.test_presentation.PresentationTests.test_departure_labels_include_midnight_noon_and_evening) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK

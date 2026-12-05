@@ -1,0 +1,5 @@
+cancellation_code,reason,cancelled_flights,share_of_cancellations_pct
+B,Weather,118759,66.3613808826652
+A,Carrier,35335,19.74485633500598
+C,National airspace,24740,13.824472781322992
+D,Security,124,0.0692900010058226

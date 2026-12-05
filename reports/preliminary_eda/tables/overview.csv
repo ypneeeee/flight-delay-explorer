@@ -1,0 +1,2 @@
+flight_count,min_date,max_date,airline_count,origin_airport_count,route_count,cancellation_rate_pct,diversion_rate_pct,arr_delay_15_rate_pct,mean_arr_delay_minutes,arrival_label_missing_pct,cause_coverage_pct
+10489992,2025-01-01 00:00:00,2026-06-30 00:00:00,14,359,7280,1.7059879549955808,0.2757676078303968,22.246028415387705,17.15998192977022,1.9817650957217128,100.0

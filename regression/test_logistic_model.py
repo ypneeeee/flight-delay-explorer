@@ -43,7 +43,7 @@ def synthetic_df(n=6000, seed=0):
 
 
 class UnitTests(unittest.TestCase):
-    def test_ut1_filter(self):
+    def test_ut1_filter(self): # Spec: UT-04
         df = tiny_df()
         before = df.copy()
         out = lm.prepare(df, min_origin_count=1)
@@ -57,7 +57,7 @@ class UnitTests(unittest.TestCase):
         out = lm.merge_rare(s, min_count=2)
         self.assertEqual(out.tolist(), ["ATL"] * 5 + ["Other"])
 
-    def test_ut3_no_leakage_columns(self):
+    def test_ut3_no_leakage_columns(self): # Spec: UT-05
         df = lm.prepare(tiny_df(), min_origin_count=1)
         X = lm.build_X(df)
         for bad in lm.LEAKY_COLS:
@@ -84,12 +84,12 @@ class UnitTests(unittest.TestCase):
 
 
 class FunctionalTests(unittest.TestCase):
-    def test_ft1_end_to_end(self):
+    def test_ft1_end_to_end(self): # Spec: FT-04
         metrics, table = lm.fit_and_evaluate(synthetic_df(), "2025-02-15", min_origin_count=1)
         self.assertTrue({"variable", "odds_ratio", "ci_low", "ci_high"} <= set(table.columns))
         self.assertTrue(0.5 < metrics["auc"] < 1.0)
 
-    def test_ft2_reproducible(self):
+    def test_ft2_reproducible(self): # Spec: FT-05
         df = synthetic_df()
         _, t1 = lm.fit_and_evaluate(df, "2025-02-15", min_origin_count=1)
         _, t2 = lm.fit_and_evaluate(df, "2025-02-15", min_origin_count=1)
