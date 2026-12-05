@@ -27,7 +27,7 @@ Whole-script timings on the full file: `preliminary_eda.py` 7.15 s, `subset_eda.
   loading scaling.
 - **Memory is the binding constraint.** The full run peaks at 10.9 GB.
 
-## Performance budget (proposed; the team should confirm the numbers)
+## Performance budget
 
 | ID | Budget | Measured (100%) | Met? |
 |---|---|---|---|
