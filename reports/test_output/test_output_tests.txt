@@ -36,6 +36,24 @@ test_counts_include_cancelled_and_diverted_flights (test_features.FeatureTests) 
 test_filters_invalid_outcomes_and_features (test_features.FeatureTests) ... ok
 test_codes_are_deduplicated_numeric_and_option_specific (test_flight_codes.FlightCodeTests) ... ok
 test_missing_column_does_not_invent_codes (test_flight_codes.FlightCodeTests) ... ok
+test_ft1_end_to_end (test_logistic_model.FunctionalTests) ... /opt/hostedtoolcache/Python/3.9.25/x64/lib/python3.9/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+ok
+test_ft2_reproducible (test_logistic_model.FunctionalTests) ... /opt/hostedtoolcache/Python/3.9.25/x64/lib/python3.9/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.9.25/x64/lib/python3.9/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+ok
+test_ft3_no_time_leakage (test_logistic_model.FunctionalTests) ... ok
+test_ft4_planted_effect (test_logistic_model.FunctionalTests) ... /opt/hostedtoolcache/Python/3.9.25/x64/lib/python3.9/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+ok
+test_single_row_encoding_preserves_training_category (test_logistic_model.UnitTests) ... ok
+test_ut1_filter (test_logistic_model.UnitTests) ... ok
+test_ut2_rare_origin_merge (test_logistic_model.UnitTests) ... ok
+test_ut3_no_leakage_columns (test_logistic_model.UnitTests) ... ok
+test_ut4_time_split (test_logistic_model.UnitTests) ... ok
+test_ut5_top_origins_subset (test_logistic_model.UnitTests) ... ok
 test_both_pipelines_on_full_data (test_mini_fixture.FT01EdaArtifacts) ... skipped 'full parquet not present (skipped in CI)'
 test_focused_eda_on_mini (test_mini_fixture.FT01EdaArtifacts) ... ok
 test_nationwide_eda_on_mini (test_mini_fixture.FT01EdaArtifacts)
@@ -64,6 +82,6 @@ test_all_dataset_carriers_have_official_destinations (test_presentation.Presenta
 test_departure_labels_include_midnight_noon_and_evening (test_presentation.PresentationTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 45 tests in 6.253s
+Ran 55 tests in 6.285s
 
 OK (skipped=12, expected failures=1)
