@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from flight_explorer.model import load_artifact, rank_options
-from regression.logistic_model import prediction_features as booking_features
+from analysis.logistic_model import prediction_features as booking_features
 from flight_explorer.train import train_artifact
 
 
@@ -68,7 +68,7 @@ class ExplorerIntegrationTests(unittest.TestCase):
         pd.testing.assert_frame_equal(features, booking_features(sample))
 
     def test_model_uses_regression_feature_specification(self):
-        from regression.logistic_model import FEATURE_COLS
+        from analysis.logistic_model import FEATURE_COLS
         encoder = self.artifact["pipeline"].named_steps["encoding"].named_transformers_["categorical"]
         self.assertEqual(list(encoder.feature_names_in_), FEATURE_COLS)
         self.assertEqual(self.artifact["pipeline"].named_steps["model"].C, 1e6)

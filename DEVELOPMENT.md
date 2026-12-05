@@ -35,7 +35,7 @@ be required. Rebuilding full-dataset summaries can need substantial memory and t
 ```bash
 python -m analysis.preliminary_eda --data full_data_25q1_26q2.parquet
 python -m analysis.subset_eda --data full_data_25q1_26q2.parquet
-python -m regression.logistic_model --data full_data_25q1_26q2.parquet --out reports/regression
+python -m analysis.logistic_model --data full_data_25q1_26q2.parquet --out reports/regression
 ```
 
 The EDA commands regenerate `reports/preliminary_eda/` and `reports/subset_eda/`;
@@ -81,7 +81,6 @@ removed data files. GitHub Pages must publish from **`main` → `/docs`**
 
 ```bash
 python -m unittest discover -s tests -v
-python -m unittest discover -s regression -v
 ```
 
 Tests cover feature construction, outcome denominators, historical-only cause

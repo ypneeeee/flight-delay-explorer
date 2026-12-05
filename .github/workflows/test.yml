@@ -23,9 +23,6 @@ jobs:
       - name: Unit and functional tests (tests/)
         run: python -m unittest discover -s tests -v 2>&1 | tee test_output_tests.txt; exit ${PIPESTATUS[0]}
 
-      - name: Regression model tests (regression/)
-        run: python -m unittest discover -s regression -v 2>&1 | tee test_output_regression.txt; exit ${PIPESTATUS[0]}
-
       - name: Save test output
         if: always()
         uses: actions/upload-artifact@v4

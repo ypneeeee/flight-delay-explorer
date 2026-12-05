@@ -31,13 +31,13 @@ The regression file numbers its tests differently from the spec. Put `# Spec: UT
 | UT-01 | `tests/test_mini_fixture.py::UT01EligibleDelayRate` (2) | Full | Yes |
 | UT-02 | `UT02ThresholdAndNullHandling` (2) | Full for the data's flag columns; it does not test code in this repo | Yes |
 | UT-03 | `UT03RouteFiltering` (4) | Full for filtering. These tests call `rank_options` with a fitted model, so they are planner-level; `test_probabilities_are_valid` is closer to FT-03 | Yes |
-| UT-04 | `regression/...::test_ut1_filter` (`# Spec: UT-04`) | Full | Yes |
-| UT-05 | `regression/...::test_ut3_no_leakage_columns` (`# Spec: UT-05`) | Full | Yes |
+| UT-04 | `tests/test_logistic_model.py::test_ut1_filter` (`# Spec: UT-04`) | Full | Yes |
+| UT-05 | `tests/test_logistic_model.py::test_ut3_no_leakage_columns` (`# Spec: UT-05`) | Full | Yes |
 | FT-01 | `FT01EdaArtifacts` | Partial: focused EDA on the mini fixture passes; nationwide EDA expected-fails; full-data run skipped | Partly |
 | FT-02 | `UT03RouteFiltering` (matching and missing route), `test_explorer.test_missing_route_sparse_options_and_window` | Partial: empty result for a missing route is tested; the user-facing no-match message is not | Yes |
 | FT-03 | `test_probabilities_are_valid` ([0,1]); `test_explorer.test_export_and_app_scoring_match_training` (order and scores); `test_date_features_use_bts_weekdays_and_no_outcomes` (no post-flight features) | Partial: "query twice, same result" and "not shown as bookable tickets" have no test | Yes |
-| FT-04 | `regression/...::test_ft1_end_to_end` (`# Spec: FT-04`) | Full | Yes |
-| FT-05 | `regression/...::test_ft2_reproducible` (`# Spec: FT-05`) | Full | Yes |
+| FT-04 | `tests/test_logistic_model.py::test_ft1_end_to_end` (`# Spec: FT-04`) | Full | Yes |
+| FT-05 | `tests/test_logistic_model.py::test_ft2_reproducible` (`# Spec: FT-05`) | Full | Yes |
 
 Regression tests with no spec number: `test_ut2_rare_origin_merge` (spec 2.4, rare origins merged on training data),
 `test_ut4_time_split` and `test_ft3_no_time_leakage` (NFR-02), `test_ut5_top_origins_subset`,
