@@ -40,7 +40,7 @@ def train_artifact(frame, cutoff, max_train_rows=300_000, min_samples=30):
     y = test["ArrDelayGE15"].astype(int)
     baseline = float(train["ArrDelayGE15"].mean())
     metadata = {
-        "model_source": "regression.logistic_model.build_prediction_pipeline",
+        "model_source": "analysis.logistic_model.build_prediction_pipeline",
         "cause_min_samples": MIN_CAUSE_SAMPLES,
         "history_start": str(pd.to_datetime(history["FlightDate"]).min().date()),
         "history_end": str(pd.to_datetime(history["FlightDate"]).max().date()),

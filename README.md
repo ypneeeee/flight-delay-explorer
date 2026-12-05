@@ -72,7 +72,7 @@ late, given a completed, non-diverted flight**.
 | Destination airport | Selects observed route options and distance; no separate coefficient |
 
 Training uses flights through **March 31, 2026**, with an **April–June 2026
-holdout**. See the [regression notes](regression/README.md) for the shared model
+holdout**. See the [regression notes](analysis/README.md) for the shared model
 specification and its limitations.
 
 ### Interpreting the results
@@ -107,8 +107,7 @@ airport, so a comparison only downloads the selected origin.
 | `website/` | Editable site source: HTML, JavaScript (incl. browser scoring), styles, images |
 | `docs/` | Generated website and aggregated data, published via GitHub Pages |
 | `flight_explorer/` | Training, historical aggregation, reference scoring, browser export |
-| `regression/` | Shared logistic model specification and regression analysis |
-| `analysis/` | EDA scripts, scaling benchmark, and test-fixture builder |
+| `analysis/` | EDA scripts, logistic regression model (shared with the website), scaling benchmark, test-fixture builder |
 | `reports/` | EDA reports, regression results, diagrams, milestone docs, test output, data dictionary and download link |
 | `tests/` | Data, model, presentation, and browser-parity tests |
 

@@ -1,10 +1,10 @@
-"""Run with:  python -m unittest test_logistic_model -v   (or: pytest)"""
+"""Tests for analysis/logistic_model.py. Run with:  python -m unittest discover -s tests -v"""
 import unittest
 
 import numpy as np
 import pandas as pd
 
-import logistic_model as lm
+from analysis import logistic_model as lm
 
 
 def tiny_df():

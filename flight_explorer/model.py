@@ -3,7 +3,7 @@ from pathlib import Path
 
 import joblib
 import pandas as pd
-from regression.logistic_model import build_prediction_pipeline
+from analysis.logistic_model import build_prediction_pipeline
 
 from .features import KEYS
 
