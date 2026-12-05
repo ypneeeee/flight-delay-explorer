@@ -55,7 +55,8 @@ Note: the spec says 5 unit + 4 functional regression tests; there are now 6 + 4.
 | Airline links and departure labels | `test_presentation` (2) | Usability. Links open the airline's own site; nothing is sold or booked, so the "no ticket purchase" non-goal still holds |
 | Browser vs Python parity (1e-12) | `test_browser` (skipped in CI: needs node and the model; run locally) | Probabilities are recomputed in JavaScript and must match the saved model |
 | Data contract | `test_data_contract` | Types, ranges, 41 columns, null labels for cancelled/diverted flights |
-| Sort by cancellation rate, CSV download, in-browser scoring | website features | [FILL: one sentence each] |
+| Sort by cancellation rate | website feature | Delay rate alone hides cancellations; sorting by cancellation rate helps users who cannot risk one. |
+| CSV download | website feature | Lets users keep the ranked options and compare them outside the page. |
 | Model cut-off 2026-03-31 (Apr-Jun validation), training capped at 300,000 rows | `flight_explorer/train.py` | Spec's FT-04 used 2025-02-15 on a 6,000-row fixture; the site model uses 18 months of data and needs a bounded fit time |
 | Performance budget (NFR-04) | `performance_budget.md` | Requested by the M3 rubric |
 
