@@ -62,12 +62,13 @@ def export(bundle, output):
         (data_dir / name).write_text(payload)
         manifest['shards'][origin] = name
     (data_dir / 'manifest.json').write_text(json.dumps(manifest, allow_nan=False))
-    shutil.copytree(ROOT / 'styles', output / 'styles', dirs_exist_ok=True)
+    source = ROOT / 'website'
+    shutil.copytree(source / 'styles', output / 'styles', dirs_exist_ok=True)
     (output / 'website').mkdir(exist_ok=True)
     for name in ['app.js', 'scoring.js']:
-        shutil.copyfile(ROOT / 'website' / name, output / 'website' / name)
-    shutil.copyfile(ROOT / 'sunsetview.png', output / 'sunsetview.png')
-    html = (ROOT / 'website/index.html').read_text().replace('../styles/', './styles/')
+        shutil.copyfile(source / name, output / 'website' / name)
+    shutil.copyfile(source / 'sunsetview.png', output / 'sunsetview.png')
+    html = (source / 'index.html').read_text()
     # Version asset URLs so cached pre-optimization scripts cannot decode new
     # compact arrays as records (or vice versa) after a Pages deployment.
     for asset in ['website/scoring.js', 'website/app.js', 'styles/tokens.css', 'styles/app.css']:
