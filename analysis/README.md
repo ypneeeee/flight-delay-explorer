@@ -7,7 +7,7 @@
 | `scaling.py` | Scaling benchmark; writes `reports/scaling/scaling.csv` |
 | `make_mini_fixture.py` | Builds `tests/fixtures/mini.parquet` |
 
-Commands for each are in [DEVELOPMENT.md](../DEVELOPMENT.md). The rest of this
+Commands for each are in the [README](../README.md#development). The rest of this
 page covers the logistic regression.
 
 ## Logistic regression
