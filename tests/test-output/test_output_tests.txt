@@ -2,6 +2,21 @@ test_exported_browser_model_matches_saved_pipeline (test_browser.BrowserParityTe
 test_denominator_is_reported_minutes_not_flight_count (test_causes.CauseTests) ... ok
 test_low_support_missing_columns_and_ties (test_causes.CauseTests) ... ok
 test_negative_or_infinite_reports_are_excluded (test_causes.CauseTests) ... ok
+test_cancelled_and_diverted_have_null_labels (test_data_contract.FullContract) ... skipped 'full parquet not present (skipped in CI)'
+test_column_count_and_required_columns (test_data_contract.FullContract) ... skipped 'full parquet not present (skipped in CI)'
+test_date_range (test_data_contract.FullContract) ... skipped 'full parquet not present (skipped in CI)'
+test_departure_blocks_are_valid (test_data_contract.FullContract) ... skipped 'full parquet not present (skipped in CI)'
+test_distance_positive (test_data_contract.FullContract) ... skipped 'full parquet not present (skipped in CI)'
+test_flags_are_binary_or_null (test_data_contract.FullContract) ... skipped 'full parquet not present (skipped in CI)'
+test_row_count (test_data_contract.FullContract) ... skipped 'full parquet not present (skipped in CI)'
+test_types (test_data_contract.FullContract) ... skipped 'full parquet not present (skipped in CI)'
+test_cancelled_and_diverted_have_null_labels (test_data_contract.MiniContract) ... ok
+test_column_count_and_required_columns (test_data_contract.MiniContract) ... ok
+test_date_range (test_data_contract.MiniContract) ... ok
+test_departure_blocks_are_valid (test_data_contract.MiniContract) ... ok
+test_distance_positive (test_data_contract.MiniContract) ... ok
+test_flags_are_binary_or_null (test_data_contract.MiniContract) ... ok
+test_types (test_data_contract.MiniContract) ... ok
 /opt/hostedtoolcache/Python/3.9.25/x64/lib/python3.9/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [2] during transform. These unknown categories will be encoded as all zeros
   warnings.warn(
 test_cause_reports_use_history_and_do_not_change_predictions (test_explorer.ExplorerIntegrationTests) ... /opt/hostedtoolcache/Python/3.9.25/x64/lib/python3.9/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [2] during transform. These unknown categories will be encoded as all zeros
@@ -49,6 +64,6 @@ test_all_dataset_carriers_have_official_destinations (test_presentation.Presenta
 test_departure_labels_include_midnight_noon_and_evening (test_presentation.PresentationTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 5.762s
+Ran 45 tests in 6.202s
 
-OK (skipped=4, expected failures=1)
+OK (skipped=12, expected failures=1)
