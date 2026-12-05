@@ -171,7 +171,7 @@ def main():
     ap.add_argument("--start", default="2025-01-01")
     ap.add_argument("--end", default="2025-03-31")
     ap.add_argument("--cutoff", default="2025-02-28", help="last training date")
-    ap.add_argument("--out", default="reports/logistic")
+    ap.add_argument("--out", default="reports/regression")
     a = ap.parse_args()
 
     df = pd.read_parquet(a.data, columns=NEEDED_COLS)
