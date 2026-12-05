@@ -1,6 +1,6 @@
 """Tests built on tests/fixtures/mini.parquet (11 hand-designed flights).
 
-Expected values are hand-computed; see scripts/make_mini_fixture.py.
+Expected values are hand-computed; see analysis/make_mini_fixture.py.
   LAX->SAN, AA: 7 rows = delays 14, 15, 30, 45, missing, cancelled, diverted
                 -> 4 eligible, 3 late (>= 15 min), rate 75%
   SAN->LAX, DL: 2 rows (20 min, 0 min) -> 2 eligible, 1 late

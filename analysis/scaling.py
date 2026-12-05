@@ -1,7 +1,7 @@
 """Measure how the main steps scale with data size (M3 criterion 3).
 
 Run from the repo root, one fraction per fresh process so peak memory is clean:
-    python scripts/scaling.py --data full_data_25q1_26q2.parquet
+    python analysis/scaling.py --data full_data_25q1_26q2.parquet
 Writes reports/scaling/scaling.csv. Needs the full parquet; ~10-20 min total.
 """
 import argparse
@@ -13,7 +13,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))  # so `flight_explorer` imports when run as scripts/scaling.py
+sys.path.insert(0, str(ROOT))  # so `flight_explorer` imports when run as analysis/scaling.py
 
 FRACTIONS = [0.01, 0.10, 1.00]
 

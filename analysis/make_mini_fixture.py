@@ -1,6 +1,6 @@
 """Build tests/fixtures/mini.parquet: ~14 hand-specified rows for CI (UT-01/02, FT-01).
 
-    python scripts/make_mini_fixture.py --data full_data_25q1_26q2.parquet
+    python analysis/make_mini_fixture.py --data full_data_25q1_26q2.parquet
 
 Copies one real row as a template (so all 41 columns and dtypes exist), then
 overrides the fields that matter. Expected results are in EXPECTED below.

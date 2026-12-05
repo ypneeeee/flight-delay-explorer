@@ -54,7 +54,7 @@ June 2026**: roughly **10.49 million flights**, **14 reporting airlines**,
 
 For example, 22.2% of eligible completed, non-diverted flights arrived at least
 15 minutes late, while 1.7% of all flights were cancelled. These use different
-denominators. Data documentation is in [`data/`](data/); the combined parquet
+denominators. Data documentation is in [`reports/data/`](reports/data/); the combined parquet
 file used for analysis and training is not needed to browse the website.
 
 ## Prediction model
@@ -108,10 +108,8 @@ airport, so a comparison only downloads the selected origin.
 | `docs/` | Generated website and aggregated data, published via GitHub Pages |
 | `flight_explorer/` | Training, historical aggregation, reference scoring, browser export |
 | `regression/` | Shared logistic model specification and regression analysis |
-| `analysis/` | Preliminary and focused EDA scripts |
-| `scripts/` | Scaling benchmark and test-fixture builder |
-| `data/` | Data dictionary, column mapping, and full-data download link |
-| `reports/` | EDA reports, regression results, diagrams, milestone docs, test output |
+| `analysis/` | EDA scripts, scaling benchmark, and test-fixture builder |
+| `reports/` | EDA reports, regression results, diagrams, milestone docs, test output, data dictionary and download link |
 | `tests/` | Data, model, presentation, and browser-parity tests |
 
 ## Data source

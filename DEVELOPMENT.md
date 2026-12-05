@@ -26,7 +26,7 @@ does not depend on it.
 
 Download the combined parquet ZIP from the
 [full-data release](https://github.com/ypneeeee/flight-delay-explorer/releases/download/full-data/full_data_25q1_26q2.parquet.zip)
-(the URL is also recorded in `data/full_data_download`) and extract
+(the URL is also recorded in `reports/data/full_data_download`) and extract
 `full_data_25q1_26q2.parquet` into the repository root. Access to the release may
 be required. Rebuilding full-dataset summaries can need substantial memory and time.
 

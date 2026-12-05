@@ -19,7 +19,7 @@ P1 = needed for a stated deliverable; P2 = convenience feature added after the s
 | FR-04 | Logistic regression on eligible records, target ArrDelayGE15; score and rank candidates ascending; odds-ratio table with CI; probabilities in [0,1] | P0 | Met, with a caveat | FT-04 `test_ft1_end_to_end`; `reports/regression/odds_ratios.csv`, `metrics.csv`; website scoring `test_explorer`. **Caveat:** the regression README says these CSVs predate an encoding fix; re-run before quoting any figure from them |
 | NFR-01 | Preserve missing labels; exclude cancelled/diverted/unlabeled flights from delay metrics and training | P0 | Met on fixtures | UT-01, UT-02, UT-04 `test_ut1_filter`, `test_features.test_filters_invalid_outcomes_and_features`; `FullDataChecks` and `FullContract` skipped in CI |
 | NFR-02 | Only pre-departure information; chronological split; learned transformations fit on training data only | P0 | Met | UT-05 `test_ut3_no_leakage_columns`; `test_ut4_time_split`; `test_ft3_no_time_leakage`; `test_booking_date_and_leakage_contract`. In `fit_and_evaluate` the pipeline is fit on the training split (`pipeline.fit(train, y_train)`) |
-| NFR-03 | Same inputs give the same results; fixed seed | P1 | Met on the fixture | FT-05 `test_ft2_reproducible`; seeds `SEED` (regression) and `random_state=42` (`flight_explorer/train.py`, `scripts/scaling.py`) |
+| NFR-03 | Same inputs give the same results; fixed seed | P1 | Met on the fixture | FT-05 `test_ft2_reproducible`; seeds `SEED` (regression) and `random_state=42` (`flight_explorer/train.py`, `analysis/scaling.py`) |
 | NFR-04 (new) | Performance budget | P1 | Met, see note | `reports/m3/performance_budget.md` (written after measuring; peak 10.9 GB) |
 
 ## 2. Spec check to test mapping
