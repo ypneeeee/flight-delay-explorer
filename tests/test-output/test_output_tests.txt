@@ -64,6 +64,6 @@ test_all_dataset_carriers_have_official_destinations (test_presentation.Presenta
 test_departure_labels_include_midnight_noon_and_evening (test_presentation.PresentationTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 45 tests in 6.202s
+Ran 45 tests in 6.253s
 
 OK (skipped=12, expected failures=1)
